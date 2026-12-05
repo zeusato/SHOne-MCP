@@ -1,0 +1,1507 @@
+[
+  {
+    "operation": "market.breadth",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeBreadth",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Market/GetTyLeBienDongV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.breadth",
+      "RAW-market.breadth",
+      "LIVE-market.breadth"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.cashFlow",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeCashFlow",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Market/GetCashFlowV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.cashFlow",
+      "RAW-market.cashFlow",
+      "LIVE-market.cashFlow"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.influence",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeInfluence",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetTopInfluentialStocksV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.influence",
+      "RAW-market.influence",
+      "LIVE-market.influence"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.sectors",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeSectors",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Market/GetAllICBInfosV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "icbCode": "optional level filter uses 0001 or digit000→level1, other→level2"
+      },
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "MIXED_ICB_LEVELS_DO_NOT_SUM_PARENT_AND_CHILD"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.sectors",
+      "RAW-market.sectors",
+      "LIVE-market.sectors"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.news",
+    "tool": "get_market_news",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeNews",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /News/GetWidgetNewsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "RESULT_TRUNCATED_OR_MORE_PAGES"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.news",
+      "RAW-market.news",
+      "LIVE-market.news"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.newsDetail",
+    "tool": "get_market_news",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeNewsDetail",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /News/GetNewsDetail"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.newsDetail",
+      "RAW-market.newsDetail",
+      "LIVE-market.newsDetail"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.events",
+    "tool": "get_corporate_events",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeEvents",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /Event/GetBriefEventsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.events",
+      "RAW-market.events",
+      "LIVE-market.events"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.eventDetail",
+    "tool": "get_corporate_events",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeEventDetail",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Event/GetDetailV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.eventDetail",
+      "RAW-market.eventDetail",
+      "LIVE-market.eventDetail"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.derivativeChart",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeChart",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetChartDataV2",
+      "GET /Home/GetVNIndexChartV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "FUTURE_AND_UNDERLYING_HAVE_SEPARATE_REQUEST_PERIODS_NO_IMPLIED_ALIGNMENT"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.derivativeChart",
+      "RAW-market.derivativeChart",
+      "LIVE-market.derivativeChart"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.intradayMatches",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeTrades",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Stock/GetIntradayPaging"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "fields[i]+data[row][i]": "data[row][fields[i]]"
+      },
+      "units": {
+        "LastPrice": "index points",
+        "LastVol": "contracts"
+      },
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "OFFSET_PAGINATION_NOT_FULL_COVERAGE"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.intradayMatches",
+      "RAW-market.intradayMatches",
+      "LIVE-market.intradayMatches"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.derivativeTrades",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeTrades",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Stock/GetIntradayPaging"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "fields[i]+data[row][i]": "data[row][fields[i]]"
+      },
+      "units": {
+        "LastPrice": "index points",
+        "LastVol": "contracts"
+      },
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "OFFSET_PAGINATION_NOT_FULL_COVERAGE"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.derivativeTrades",
+      "RAW-market.derivativeTrades",
+      "LIVE-market.derivativeTrades"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.activeTrading",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeActiveTrading",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetTradingChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.activeTrading",
+      "RAW-market.activeTrading",
+      "LIVE-market.activeTrading"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.derivativeActiveTrading",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeActiveTrading",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetTradingChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.derivativeActiveTrading",
+      "RAW-market.derivativeActiveTrading",
+      "LIVE-market.derivativeActiveTrading"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.foreignChart",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeForeignChart",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Home/GetForeignerTradingChartV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.foreignChart",
+      "RAW-market.foreignChart",
+      "LIVE-market.foreignChart"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.foreignOverview",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeForeignOverview",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Home/GetForeignerTradingMarketOverviewV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.foreignOverview",
+      "RAW-market.foreignOverview",
+      "LIVE-market.foreignOverview"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.maData",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeMaData",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetMaDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.maData",
+      "RAW-market.maData",
+      "LIVE-market.maData"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.derivativeTechnical",
+    "tool": "get_derivative_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDerivativeTechnical",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /TechnicalAnalysis/GetStockTARatingsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "[requestedSymbol].*": "data.* plus requested symbol"
+      },
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.derivativeTechnical",
+      "RAW-market.derivativeTechnical",
+      "LIVE-market.derivativeTechnical"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.liquidity",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.liquidity",
+      "RAW-market.liquidity",
+      "LIVE-market.liquidity"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.liquidityDaily",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeLiquidityDaily",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetHistoricalDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.liquidityDaily",
+      "RAW-market.liquidityDaily",
+      "LIVE-market.liquidityDaily"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.liquidityHistory",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeLiquidityHistory",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.liquidityHistory",
+      "RAW-market.liquidityHistory",
+      "LIVE-market.liquidityHistory"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.tradingSpeed",
+    "tool": "get_market_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeTradingSpeed",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Market/GetTradingSpeedV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.tradingSpeed",
+      "RAW-market.tradingSpeed",
+      "LIVE-market.tradingSpeed"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.heatmap",
+    "tool": "get_top_stocks",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeHeatMap",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StatisticalAnalysis/GetHeatMap"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "UPSTREAM_SUBSET_NOT_FULL_UNIVERSE"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.heatmap",
+      "RAW-market.heatmap",
+      "LIVE-market.heatmap"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.topStocks",
+    "tool": "get_top_stocks",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeTopStocks",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StatisticalAnalysis/GetTopVolMutation",
+      "GET /StatisticalAnalysis/GetTopChangePercent",
+      "GET /StatisticalAnalysis/GetTopRsLine",
+      "GET /StatisticalAnalysis/GetTopCashDividend",
+      "GET /StatisticalAnalysis/GetTopSymbolInterested",
+      "GET /StatisticalAnalysis/GetTopForeignTrading",
+      "POST /StatisticalAnalysis/CloseOverTopStaticAnalysis",
+      "POST /StatisticalAnalysis/CloseOverMAStaticAnalysis",
+      "GET /StatisticalAnalysis/GetTopGrowth"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "UPSTREAM_SUBSET_NOT_FULL_UNIVERSE"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.topStocks",
+      "RAW-market.topStocks",
+      "LIVE-market.topStocks"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.foreignTop",
+    "tool": "get_top_stocks",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeForeignTop",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StatisticalAnalysis/GetTopForeignTrading"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "UPSTREAM_SUBSET_NOT_FULL_UNIVERSE"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.foreignTop",
+      "RAW-market.foreignTop",
+      "LIVE-market.foreignTop"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.indexChart",
+    "tool": "get_index_chart",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeIndexSeries",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Home/GetVNIndexChartV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.indexChart",
+      "RAW-market.indexChart",
+      "LIVE-market.indexChart"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.world",
+    "tool": "get_world_markets",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeWorld",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /Common/GetWMarketsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "INSTRUMENT_SPECIFIC_UNITS_AND_PERCENT_SCALE_UNVERIFIED"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.world",
+      "RAW-market.world",
+      "LIVE-market.world"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.worldChart",
+    "tool": "get_world_markets",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeIndexSeries",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Home/GetWorldDataChartV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.worldChart",
+      "RAW-market.worldChart",
+      "LIVE-market.worldChart"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "macro.series",
+    "tool": "get_macro_series",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeMacroSeries",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Macro/GetGDPTheoGiaHienHanh",
+      "GET /Macro/GetCPI",
+      "GET /Macro/GetXuatKhauNhapKhau",
+      "GET /Macro/GetTinDungDetail",
+      "GET /Macro/GetTangTruongSanXuatCongNghiep",
+      "GET /Macro/GetFDIDetail",
+      "GET /Macro/GetTongMucBanLeHHVaDichVuValue",
+      "GET /Macro/GetPMI"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "MACRO_UNITS_UNVERIFIED_NO_SCALE_CONVERSION"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-macro.series",
+      "RAW-macro.series",
+      "LIVE-macro.series"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.profile",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeProfile",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetCompanyProfile"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "companyName|organName|name": "companyName (first non-null)",
+        "exchange|exchangeCode|initialExchange": "exchange (first non-null)",
+        "aboutCompany|about|description": "about (first non-null)",
+        "listedDate": "listedDate, missing→null; no founding-date fallback",
+        "foundingDate": "foundingDate, missing→null"
+      },
+      "units": {
+        "sharesOutstanding": "shares",
+        "listingVolume": "shares",
+        "charterCapital": "VND"
+      },
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.profile",
+      "RAW-stock.profile",
+      "LIVE-stock.profile"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.financialSnapshot",
+    "tool": "get_financial_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeFinancialSnapshot",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /TechnicalAnalysis/GetAllFinancialHighlights"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "[requestedSymbol].*": "data.* plus requested symbol"
+      },
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {
+        "price": "Financial snapshot price, not a current quote. year/quarter describe the financial report; an exact price date is not certified. creationTime/fsCreationTime are not quote timestamps. Use dated stock.history for a session close.",
+        "marketcap": "Snapshot valuation; do not describe as current market capitalization or combine with a current price without reconciling dates and units.",
+        "charterCapital": "Upstream label is not certified as legal charter capital. In the SHB 2026Q2 observation it matches balance-sheet equity (bsA78), while profile.charterCapital differs. Preserve the source value; check profile and the same-period balance sheet. Do not silently rename equity to charter capital."
+      },
+      "warnings": [
+        "FINANCIAL_PRICE_IS_NOT_CURRENT_QUOTE",
+        "UPSTREAM_CAPITAL_LABEL_AMBIGUOUS"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.financialSnapshot",
+      "RAW-stock.financialSnapshot",
+      "LIVE-stock.financialSnapshot",
+      "QUALITY-CAPITAL-SNAPSHOT"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.chart",
+    "tool": "get_stock_prices",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeIndexSeries",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetChart"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.chart",
+      "RAW-stock.chart",
+      "LIVE-stock.chart"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.tradingFlow",
+    "tool": "get_stock_flows",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeStockTradingFlow",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetTradingChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.tradingFlow",
+      "RAW-stock.tradingFlow",
+      "LIVE-stock.tradingFlow"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.liquidity",
+    "tool": "get_stock_prices",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeLiquidity",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.liquidity",
+      "RAW-stock.liquidity",
+      "LIVE-stock.liquidity"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.liquidityHistory",
+    "tool": "get_stock_prices",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeLiquidityHistory",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Derivative/GetChartDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.liquidityHistory",
+      "RAW-stock.liquidityHistory",
+      "LIVE-stock.liquidityHistory"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.foreignFlow",
+    "tool": "get_stock_flows",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeForeignFlow",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Home/GetForeignerTradingChartV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.foreignFlow",
+      "RAW-stock.foreignFlow",
+      "LIVE-stock.foreignFlow"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.proprietaryFlow",
+    "tool": "get_stock_flows",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Market/GetTuDoanhByPeriodV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.proprietaryFlow",
+      "RAW-stock.proprietaryFlow",
+      "LIVE-stock.proprietaryFlow"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.history",
+    "tool": "get_stock_prices",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeHistory",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetHistoricalDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "tradingTime": "time (unchanged)",
+        "open|high|low|close|avgPrice|adjClose|change": "same key ×1000 when non-null",
+        "changePercent": "changePercent ×100 when non-null",
+        "totalDealVolume": "matchedVolume",
+        "totalVolume": "totalVolume",
+        "ptVol": "putThroughVolume",
+        "other fields": "omitted"
+      },
+      "units": {
+        "open": "VND/share",
+        "high": "VND/share",
+        "low": "VND/share",
+        "close": "VND/share",
+        "avgPrice": "VND/share",
+        "adjClose": "VND/share",
+        "change": "VND/share",
+        "changePercent": "percentage points",
+        "matchedVolume": "shares",
+        "totalVolume": "shares",
+        "putThroughVolume": "shares"
+      },
+      "transformations": [
+        "Raw OHLC/adjClose/change ×1000 (historical source contract)",
+        "Raw changePercent ×100 (historical source contract)"
+      ],
+      "fieldNotes": {
+        "adjClose": "Source adjusted close, scaled like close. The warning means adjustment methodology is unverified, not that the series is unadjusted. Do not infer total return or a missing rights adjustment from the warning alone."
+      },
+      "warnings": [
+        "PRICE_SCALE_REQUIRES_SEMANTIC_ACCEPTANCE",
+        "ADJCLOSE_ADJUSTMENT_UNVERIFIED",
+        "PAGE_ONE_ONLY"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.history",
+      "RAW-stock.history",
+      "LIVE-stock.history",
+      "QUALITY-ADJCLOSE"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.financialHighlights",
+    "tool": "get_financial_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeFinancialHighlights",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /TechnicalAnalysis/GetFinancialHighlights"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "quarter": "reportKind: 5→annual, 1..4→quarterly",
+        "year/quarter": "descending before row/byte limits; evidence.period.periods describes returned window; latestAvailablePeriod describes newest upstream report"
+      },
+      "units": {},
+      "transformations": [
+        "Sort reports by year descending, quarter descending before row/output limits; quarter 5 remains annual"
+      ],
+      "fieldNotes": {
+        "charterCapital": "Upstream label is not certified as legal charter capital. In the SHB 2026Q2 observation it matches balance-sheet equity (bsA78), while profile.charterCapital differs. Preserve the source value; check profile and the same-period balance sheet. Do not silently rename equity to charter capital."
+      },
+      "warnings": [
+        "FIELD_UNITS_REQUIRE_DICTIONARY_LOOKUP",
+        "UPSTREAM_CAPITAL_LABEL_AMBIGUOUS"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.financialHighlights",
+      "RAW-stock.financialHighlights",
+      "LIVE-stock.financialHighlights",
+      "FIN-ORDER",
+      "FIN-WINDOW-stock.financialHighlights",
+      "QUALITY-CAPITAL-SNAPSHOT"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.growth",
+    "tool": "get_financial_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGrowth",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetGrowth"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.growth",
+      "RAW-stock.growth",
+      "LIVE-stock.growth"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.technical",
+    "tool": "get_technical_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "POST /TechnicalAnalysis/GetStockTARatingsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "[requestedSymbol].*": "data.* plus requested symbol"
+      },
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.technical",
+      "RAW-stock.technical",
+      "LIVE-stock.technical"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.pivots",
+    "tool": "get_technical_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /TechnicalAnalysis/GetPivotsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {
+        "pivots": "Upstream pivot values are preserved without local recalculation. No verified session/as-of date, OHLC basis or price adjustment basis: do not label as current support/resistance. Negative formula extensions alone do not prove a calculation error."
+      },
+      "warnings": [
+        "PIVOT_ASOF_AND_PRICE_BASIS_UNVERIFIED"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.pivots",
+      "RAW-stock.pivots",
+      "LIVE-stock.pivots",
+      "QUALITY-PIVOTS"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.holders",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetMajorShareHolders"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.holders",
+      "RAW-stock.holders",
+      "LIVE-stock.holders"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.holderDeals",
+    "tool": "get_stock_flows",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeMajorShareholderDeals",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetMajorShareHolderDeals"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "shareRegister_Buy-shareRegister_Sell": "registerNet (null if either operand missing)",
+        "shareAcquire_Buy-shareAcquire_Sell": "acquireNet (null if either operand missing)"
+      },
+      "units": {
+        "shareRegister_Buy": "shares",
+        "shareRegister_Sell": "shares",
+        "shareAcquire_Buy": "shares",
+        "shareAcquire_Sell": "shares",
+        "registerNet": "shares",
+        "acquireNet": "shares"
+      },
+      "transformations": [
+        "registerNet/acquireNet=buy-sell only when both operands exist"
+      ],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.holderDeals",
+      "RAW-stock.holderDeals",
+      "LIVE-stock.holderDeals"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.events",
+    "tool": "get_corporate_events",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Event/GetAll"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.events",
+      "RAW-stock.events",
+      "LIVE-stock.events"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.dividends",
+    "tool": "get_corporate_events",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeDividendHistory",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /Event/GetAll"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.dividends",
+      "RAW-stock.dividends",
+      "LIVE-stock.dividends"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.leadership",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetCompanyLeaderships"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.leadership",
+      "RAW-stock.leadership",
+      "LIVE-stock.leadership"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.subCompanies",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetSubCompanies"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.subCompanies",
+      "RAW-stock.subCompanies",
+      "LIVE-stock.subCompanies"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.ownership",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetCompanyOwnerships"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.ownership",
+      "RAW-stock.ownership",
+      "LIVE-stock.ownership"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.charterCapitals",
+    "tool": "get_company_profile",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetCharterCapitals"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {
+        "value": "Upstream label is not certified as legal charter capital. In the SHB 2026Q2 observation it matches balance-sheet equity (bsA78), while profile.charterCapital differs. Preserve the source value; check profile and the same-period balance sheet. Do not silently rename equity to charter capital."
+      },
+      "warnings": [
+        "UPSTREAM_CAPITAL_LABEL_AMBIGUOUS"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.charterCapitals",
+      "RAW-stock.charterCapitals",
+      "LIVE-stock.charterCapitals",
+      "QUALITY-CAPITAL-SNAPSHOT"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.analysisSummary",
+    "tool": "get_technical_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetAnalysisSummary"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.analysisSummary",
+      "RAW-stock.analysisSummary",
+      "LIVE-stock.analysisSummary"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.alerts",
+    "tool": "get_technical_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeGenericList",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /HistoricalAlert/GetAllBySymbolV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.alerts",
+      "RAW-stock.alerts",
+      "LIVE-stock.alerts"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.ma",
+    "tool": "get_technical_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalize",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetMaDataV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.ma",
+      "RAW-stock.ma",
+      "LIVE-stock.ma"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "stock.financialStatements",
+    "tool": "get_financial_data",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeFinancialStatements",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /StockInfo/GetFS_IncomeStatement_General",
+      "GET /StockInfo/GetFS_IncomeStatement_Bank",
+      "GET /StockInfo/GetFS_IncomeStatement_Security",
+      "GET /StockInfo/GetFS_IncomeStatement_Insurance",
+      "GET /StockInfo/GetFS_BalanceSheet_General",
+      "GET /StockInfo/GetFS_BalanceSheet_Bank",
+      "GET /StockInfo/GetFS_BalanceSheet_Security",
+      "GET /StockInfo/GetFS_BalanceSheet_Insurance"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {
+        "quarter": "reportKind: 5→annual, 1..4→quarterly",
+        "year/quarter": "descending before row/byte limits; evidence.period.periods describes returned window; latestAvailablePeriod describes newest upstream report"
+      },
+      "units": {},
+      "transformations": [
+        "Sort reports by year descending, quarter descending before row/output limits; quarter 5 remains annual"
+      ],
+      "fieldNotes": {},
+      "warnings": [
+        "FIELD_UNITS_REQUIRE_DICTIONARY_LOOKUP"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-stock.financialStatements",
+      "RAW-stock.financialStatements",
+      "LIVE-stock.financialStatements",
+      "FIN-ORDER",
+      "FIN-WINDOW-stock.financialStatements"
+    ],
+    "semanticAcceptance": false
+  },
+  {
+    "operation": "market.kqkdOverview",
+    "tool": "get_earnings_overview",
+    "source": "SHONE33ae02d",
+    "legacyNormalizer": "normalizeKqkdOverview",
+    "runtimeNormalizer": "starter/src/normalize.mjs",
+    "routes": [
+      "GET /ReportSymbol/GetReportSymbolOverviewsV2"
+    ],
+    "rawToDto": {
+      "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
+      "exceptions": {},
+      "units": {},
+      "transformations": [],
+      "fieldNotes": {},
+      "warnings": [
+        "DISCLOSURE_METADATA_IS_NOT_DIGITIZED_FINANCIAL_DATA"
+      ],
+      "outputEnvelope": "envelopeSchema/results[]"
+    },
+    "testIds": [
+      "REQ-market.kqkdOverview",
+      "RAW-market.kqkdOverview",
+      "LIVE-market.kqkdOverview"
+    ],
+    "semanticAcceptance": false
+  }
+]

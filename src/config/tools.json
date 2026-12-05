@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "status": "IMPLEMENTED_WITH_DOCUMENTED_DATA_LIMITS",
+  "metadataTools": [
+    "list_capabilities",
+    "get_data_dictionary"
+  ],
+  "groups": [
+    {
+      "name": "get_market_overview",
+      "operations": [
+        "market.breadth",
+        "market.cashFlow",
+        "market.influence",
+        "market.sectors",
+        "market.liquidity",
+        "market.liquidityHistory",
+        "market.liquidityDaily",
+        "market.tradingSpeed"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_top_stocks",
+      "operations": [
+        "market.topStocks",
+        "market.heatmap",
+        "market.foreignTop"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_market_news",
+      "operations": [
+        "market.news",
+        "market.newsDetail"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_corporate_events",
+      "operations": [
+        "market.events",
+        "market.eventDetail",
+        "stock.events",
+        "stock.dividends"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_index_chart",
+      "operations": [
+        "market.indexChart"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_world_markets",
+      "operations": [
+        "market.world",
+        "market.worldChart"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_macro_series",
+      "operations": [
+        "macro.series"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_derivative_data",
+      "operations": [
+        "market.derivativeChart",
+        "market.intradayMatches",
+        "market.derivativeTrades",
+        "market.activeTrading",
+        "market.derivativeActiveTrading",
+        "market.foreignChart",
+        "market.foreignOverview",
+        "market.maData",
+        "market.derivativeTechnical"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_company_profile",
+      "operations": [
+        "stock.profile",
+        "stock.holders",
+        "stock.leadership",
+        "stock.subCompanies",
+        "stock.ownership",
+        "stock.charterCapitals"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_stock_prices",
+      "operations": [
+        "stock.chart",
+        "stock.history",
+        "stock.liquidity",
+        "stock.liquidityHistory"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_stock_flows",
+      "operations": [
+        "stock.tradingFlow",
+        "stock.foreignFlow",
+        "stock.proprietaryFlow",
+        "stock.holderDeals"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_financial_data",
+      "operations": [
+        "stock.financialSnapshot",
+        "stock.financialHighlights",
+        "stock.growth",
+        "stock.financialStatements"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_technical_data",
+      "operations": [
+        "stock.technical",
+        "stock.pivots",
+        "stock.ma",
+        "stock.analysisSummary",
+        "stock.alerts"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_earnings_overview",
+      "operations": [
+        "market.kqkdOverview"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  ],
+  "compatibilityTools": [
+    "get_stock_history"
+  ],
+  "toolCount": 21,
+  "fialdaOperationCount": 54,
+  "shsmartOperationCount": 4,
+  "extensions": {
+    "shsmart": {
+      "provider": "shsmart",
+      "transport": "rest_snapshot",
+      "tools": [
+        {
+          "name": "get_shsmart_quotes",
+          "operation": "shsmart.quotes"
+        },
+        {
+          "name": "get_shsmart_indices",
+          "operation": "shsmart.indices"
+        },
+        {
+          "name": "get_shsmart_derivatives",
+          "operation": "shsmart.derivatives"
+        },
+        {
+          "name": "get_shsmart_market_session",
+          "operation": "shsmart.marketSession"
+        }
+      ]
+    }
+  }
+}

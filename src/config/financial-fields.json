@@ -1,0 +1,3329 @@
+{
+  "_meta": {
+    "source": "Fialda v2papi StockInfo/GetFS_*",
+    "endpoints": {
+      "incomeStatement": "GetFS_IncomeStatement_<type>",
+      "balanceSheet": "GetFS_BalanceSheet_<type>"
+    },
+    "params": "?symbol=&isQuarterReport=true|false",
+    "companyTypes": ["Security", "General", "Bank", "Insurance"],
+    "valueUnit": "VND absolute (÷1e9=Tỷ, ÷1e6=Triệu)",
+    "fieldRule": "API field = Newtonsoft camelCase of Code",
+    "levelMeaning": "DisplayLevel = indent 1/2/3; field \"_\" = header row, no data"
+  },
+  "IncomeStatement": {
+    "Security": [
+      {
+        "field": "isA1",
+        "level": 1,
+        "name": "Tổng doanh thu hoạt động kinh doanh"
+      },
+      {
+        "field": "isS115",
+        "level": 2,
+        "name": "Lãi từ các tài sản tài chính ghi nhận thông qua lãi/lỗ ( FVTPL)"
+      },
+      {
+        "field": "isS116",
+        "level": 3,
+        "name": "Lãi bán các tài sản tài chính PVTPL"
+      },
+      {
+        "field": "isS117",
+        "level": 3,
+        "name": "Chênh lệch tăng đánh giá lại các TSTC thông qua lãi/lỗ"
+      },
+      {
+        "field": "isS118",
+        "level": 3,
+        "name": "Cổ tức, tiền lãi phát sinh từ tài sản tài chính PVTPL"
+      },
+      {
+        "field": "isS119",
+        "level": 2,
+        "name": "Lãi từ các khoản đầu tư nắm giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "isS120",
+        "level": 2,
+        "name": "Lãi từ các khoản cho vay và phải thu"
+      },
+      {
+        "field": "isS121",
+        "level": 2,
+        "name": "Lãi từ chứng khoán Nợ đầu tư sẵn sàng để bán"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Lãi từ các công cụ phát sinh phòng ngừa rủi ro"
+      },
+      {
+        "field": "isS42",
+        "level": 2,
+        "name": "Doanh thu môi giới chứng khoán cho người đầu tư"
+      },
+      {
+        "field": "issV2",
+        "level": 2,
+        "name": "Doanh thu hoạt động đầu tư chứng khoán, góp vốn"
+      },
+      {
+        "field": "isS44",
+        "level": 2,
+        "name": "Doanh thu bảo lãnh phát hành chứng khoán"
+      },
+      {
+        "field": "issV3",
+        "level": 2,
+        "name": "Doanh thu đại lý phát hành chứng khoán"
+      },
+      {
+        "field": "isS46",
+        "level": 2,
+        "name": "Doanh thu tư vấn đầu tư chứng khoán cho người đầu tư"
+      },
+      {
+        "field": "isS47",
+        "level": 2,
+        "name": "Doanh thu lưu ký chứng khoán cho người đầu tư"
+      },
+      {
+        "field": "issV4",
+        "level": 2,
+        "name": "Doanh thu hoạt động ủy thác đấu giá"
+      },
+      {
+        "field": "issV5",
+        "level": 2,
+        "name": "Doanh thu cho thuê tài sản, sử dụng thiết bị, sử dụng thông tin"
+      },
+      {
+        "field": "isS123",
+        "level": 2,
+        "name": "Thu từ dịch vụ tư vấn"
+      },
+      {
+        "field": "isS50",
+        "level": 2,
+        "name": "Doanh thu khác"
+      },
+      {
+        "field": "issV6",
+        "level": 1,
+        "name": "Các khoản giảm trừ doanh thu"
+      },
+      {
+        "field": "isA3",
+        "level": 1,
+        "name": "Doanh thu thuần"
+      },
+      {
+        "field": "isA4",
+        "level": 1,
+        "name": "Chi phí hoạt động kinh doanh chứng khoán"
+      },
+      {
+        "field": "isS124",
+        "level": 2,
+        "name": "Lỗ các tài sản tài chính ghi nhận thông qua lãi lỗ (FVTPL)"
+      },
+      {
+        "field": "isS125",
+        "level": 3,
+        "name": "Lỗ bán các tài sản tài chính"
+      },
+      {
+        "field": "isS126",
+        "level": 3,
+        "name": "Chênh lệch giảm đánh giá lại các TSTC thông qua lãi/lỗ"
+      },
+      {
+        "field": "isS127",
+        "level": 3,
+        "name": "Chi phí giao dịch mua các tài sản tài chính FVTPL"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Lỗ các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM)"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Chi phí lãi vay, lỗ từ các khoản cho vay và phải thu"
+      },
+      {
+        "field": "isS130",
+        "level": 2,
+        "name": "Lỗ bán các tài sản tài chính sẵn sàng để bán (AFS)"
+      },
+      {
+        "field": "isS168",
+        "level": 2,
+        "name": "Cphí dự phòng TSTC, xử lý tổn thất các khoản phải thu khó đòi là lỗ suy giảm TSTC và CP đi vay"
+      },
+      {
+        "field": "isS131",
+        "level": 2,
+        "name": "Lỗ từ các tài sản tài chính phái sinh phòng ngừa rủi ro"
+      },
+      {
+        "field": "isS132",
+        "level": 2,
+        "name": "Chi phí hoạt động tự doanh"
+      },
+      {
+        "field": "isS133",
+        "level": 2,
+        "name": "Chi phí môi giới chứng khoán"
+      },
+      {
+        "field": "isS134",
+        "level": 2,
+        "name": "Chi phí hoạt động bảo lãnh, đại lý phát hành chứng khoán"
+      },
+      {
+        "field": "isS135",
+        "level": 2,
+        "name": "Chi phí tư vấn đầu tư chứng khoán"
+      },
+      {
+        "field": "isS136",
+        "level": 2,
+        "name": "Chí phí hoạt động đấu giá, ủy thác"
+      },
+      {
+        "field": "isS137",
+        "level": 2,
+        "name": "Chi phí lưu ký chứng khoán"
+      },
+      {
+        "field": "isS138",
+        "level": 2,
+        "name": "Chi phí hoạt động tư vấn tài chính"
+      },
+      {
+        "field": "isS139",
+        "level": 2,
+        "name": "Chi phí khác của HĐKD"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Trong đó: Chi phí sửa lỗi giao dịch chứng khoán, lỗi khác"
+      },
+      {
+        "field": "isA5",
+        "level": 1,
+        "name": "Lợi nhuận gộp"
+      },
+      {
+        "field": "isS141",
+        "level": 1,
+        "name": "Doanh thu hoạt động tài chính"
+      },
+      {
+        "field": "isS142",
+        "level": 2,
+        "name": "Chênh lệch lãi tỷ giá hối đoái đã và chưa thực hiện"
+      },
+      {
+        "field": "isS143",
+        "level": 2,
+        "name": "Doanh thu, dự thu cổ tức, lãi tiền gửi không cố định phát sinh trong kỳ"
+      },
+      {
+        "field": "isS144",
+        "level": 2,
+        "name": "Lãi bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh"
+      },
+      {
+        "field": "isS145",
+        "level": 2,
+        "name": "Doanh thu khác về đầu tư"
+      },
+      {
+        "field": "isS146",
+        "level": 1,
+        "name": "Chi phí tài chính"
+      },
+      {
+        "field": "isS147",
+        "level": 2,
+        "name": "Chênh lệch lỗ tỷ giá hối đoái đã và chưa thực hiện"
+      },
+      {
+        "field": "isS148",
+        "level": 2,
+        "name": "Chi phí lãi vay"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Lỗ bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Chi phí dự phòng suy giảm giá trị các khoản đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "isS151",
+        "level": 2,
+        "name": "Chi phí đầu tư khác"
+      },
+      {
+        "field": "issV12",
+        "level": 1,
+        "name": "Lợi nhuận hoặc lỗ trong công ty liên kết"
+      },
+      {
+        "field": "issV13",
+        "level": 1,
+        "name": "Chi phí bán hàng"
+      },
+      {
+        "field": "isA10",
+        "level": 1,
+        "name": "Chi phí quản lý doanh nghiệp"
+      },
+      {
+        "field": "isA11",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh"
+      },
+      {
+        "field": "isA12",
+        "level": 1,
+        "name": "Thu nhập khác"
+      },
+      {
+        "field": "isA13",
+        "level": 1,
+        "name": "Chi phí khác"
+      },
+      {
+        "field": "isA14",
+        "level": 1,
+        "name": "Lợi nhuận khác"
+      },
+      {
+        "field": "isA16",
+        "level": 1,
+        "name": "Lợi nhuận kế toán trước thuế"
+      },
+      {
+        "field": "isS153",
+        "level": 2,
+        "name": "Lợi nhuận trước thuế đã thực hiện"
+      },
+      {
+        "field": "isS154",
+        "level": 2,
+        "name": "Lợi nhuận trước thuế chưa thực hiện"
+      },
+      {
+        "field": "isA19",
+        "level": 1,
+        "name": "Chi phí thuế TNDN"
+      },
+      {
+        "field": "isA17",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hiện hành"
+      },
+      {
+        "field": "isA18",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hoãn lại"
+      },
+      {
+        "field": "isA20",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế thu nhập doanh nghiệp"
+      },
+      {
+        "field": "isA21",
+        "level": 2,
+        "name": "Lợi ích của cổ đông thiểu số"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "LNST trích các Quỹ dự trữ điều lệ, Dự phòng TC và rủi ro nghề nghiệp theo quy định cty"
+      },
+      {
+        "field": "isA22",
+        "level": 2,
+        "name": "Lợi nhuận sau thuế của Công ty mẹ"
+      },
+      {
+        "field": "issV15",
+        "level": 1,
+        "name": "Lãi/(Lỗ) từ đánh giá lại các các khoản đầu tư giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "issV16",
+        "level": 1,
+        "name": "Lãi/(Lỗ) từ đánh giá lại các tài sản tài chính sẵn sàng để bán"
+      },
+      {
+        "field": "issV17",
+        "level": 1,
+        "name": "Lãi (lỗ) toàn diện khác được chia từ hoạt động đầu tư vào công ty con, liên kết liên doanh"
+      },
+      {
+        "field": "issV18",
+        "level": 1,
+        "name": "Lãi/(Lỗ) từ đánh giá lại các công cụ tài chính phái sinh"
+      },
+      {
+        "field": "issV19",
+        "level": 1,
+        "name": "Lãi/(lỗ) chênh lệch tỷ giá của hoạt động tại nước ngoài"
+      },
+      {
+        "field": "issV20",
+        "level": 1,
+        "name": "Lãi, lỗ từ các khoản đầu tư vào công ty con. Công ty liên kết, liên doanh chưa chia"
+      },
+      {
+        "field": "issV21",
+        "level": 1,
+        "name": "Lãi, lỗ đánh giá công cụ phái sinh"
+      },
+      {
+        "field": "issV22",
+        "level": 1,
+        "name": "Lãi, lỗ đánh giá lại tài sản cố định theo mô hình giá trị hợp lý"
+      },
+      {
+        "field": "isS164",
+        "level": 1,
+        "name": "Tổng thu nhập toàn diện"
+      },
+      {
+        "field": "isS165",
+        "level": 2,
+        "name": "Thu nhập toàn diện phân bổ cho chủ sở hữu"
+      },
+      {
+        "field": "isS166",
+        "level": 2,
+        "name": "Thu nhập toàn diện phân bổ cho cổ đông không nắm quyền kiểm soát"
+      },
+      {
+        "field": "_",
+        "level": 1,
+        "name": "THU NHẬP THUẦN TRÊN CỔ PHIẾU PHỔ THÔNG"
+      },
+      {
+        "field": "issV24",
+        "level": 1,
+        "name": "Lãi cơ bản trên cổ phiếu"
+      },
+      {
+        "field": "issV25",
+        "level": 1,
+        "name": "Lãi suy giảm trên cổ phiếu"
+      }
+    ],
+    "General": [
+      {
+        "field": "isA1",
+        "level": 1,
+        "name": "Tổng doanh thu hoạt động kinh doanh"
+      },
+      {
+        "field": "isA2",
+        "level": 1,
+        "name": "Các khoản giảm trừ doanh thu"
+      },
+      {
+        "field": "isA3",
+        "level": 1,
+        "name": "Doanh thu thuần"
+      },
+      {
+        "field": "isA4",
+        "level": 1,
+        "name": "Giá vốn hàng bán"
+      },
+      {
+        "field": "isA5",
+        "level": 1,
+        "name": "Lợi nhuận gộp"
+      },
+      {
+        "field": "isA6",
+        "level": 1,
+        "name": "Doanh thu hoạt động tài chính"
+      },
+      {
+        "field": "isA7",
+        "level": 1,
+        "name": "Chi phí tài chính"
+      },
+      {
+        "field": "isA8",
+        "level": 2,
+        "name": "Trong đó: Chi phí lãi vay"
+      },
+      {
+        "field": "isA102",
+        "level": 1,
+        "name": "Lợi nhuận hoặc lỗ trong công ty liên kết"
+      },
+      {
+        "field": "isA9",
+        "level": 1,
+        "name": "Chi phí bán hàng"
+      },
+      {
+        "field": "isA10",
+        "level": 1,
+        "name": "Chi phí quản lý doanh nghiệp"
+      },
+      {
+        "field": "isA11",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh"
+      },
+      {
+        "field": "isA12",
+        "level": 1,
+        "name": "Thu nhập khác"
+      },
+      {
+        "field": "isA13",
+        "level": 1,
+        "name": "Chi phí khác"
+      },
+      {
+        "field": "isA14",
+        "level": 1,
+        "name": "Lợi nhuận khác"
+      },
+      {
+        "field": "isA16",
+        "level": 1,
+        "name": "Tổng lợi nhuận kế toán trước thuế"
+      },
+      {
+        "field": "isA19",
+        "level": 1,
+        "name": "Chi phí thuế TNDN"
+      },
+      {
+        "field": "isA17",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hiện hành"
+      },
+      {
+        "field": "isA18",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hoãn lại"
+      },
+      {
+        "field": "isA20",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế thu nhập doanh nghiệp"
+      },
+      {
+        "field": "isA21",
+        "level": 1,
+        "name": "Lợi ích của cổ đông thiểu số"
+      },
+      {
+        "field": "isA22",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế của Công ty mẹ"
+      },
+      {
+        "field": "isaV1",
+        "level": 1,
+        "name": "Lãi cơ bản trên cổ phiếu"
+      },
+      {
+        "field": "isaV2",
+        "level": 1,
+        "name": "Lãi suy giảm trên cổ phiếu"
+      }
+    ],
+    "Bank": [
+      {
+        "field": "isB27",
+        "level": 1,
+        "name": "Thu nhập lãi thuần"
+      },
+      {
+        "field": "isB28",
+        "level": 2,
+        "name": "Thu nhập từ hoạt động dịch vụ"
+      },
+      {
+        "field": "isB29",
+        "level": 2,
+        "name": "Chi phí hoạt động dịch vụ"
+      },
+      {
+        "field": "isB30",
+        "level": 1,
+        "name": "Thu nhập thuần từ hoạt động dịch vụ"
+      },
+      {
+        "field": "isB31",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh ngoại hối"
+      },
+      {
+        "field": "isB32",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh chứng khoán"
+      },
+      {
+        "field": "isB33",
+        "level": 1,
+        "name": "Lãi thuần từ chứng khoán đầu tư"
+      },
+      {
+        "field": "isB34",
+        "level": 1,
+        "name": "Thu nhập thuần từ hoạt động kinh doanh khác"
+      },
+      {
+        "field": "isB35",
+        "level": 2,
+        "name": "Thu nhập từ hoạt động khác"
+      },
+      {
+        "field": "isB36",
+        "level": 2,
+        "name": "Chi phí hoạt động khác"
+      },
+      {
+        "field": "isB37",
+        "level": 1,
+        "name": "Thu nhập vốn góp mua cổ phần"
+      },
+      {
+        "field": "isB38",
+        "level": 1,
+        "name": "Tổng thu nhập hoạt động"
+      },
+      {
+        "field": "isB39",
+        "level": 1,
+        "name": "Chi phí quản lý doanh nghiệp"
+      },
+      {
+        "field": "isB40",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh trước chi phí dự phòng rủi ro tín dụng"
+      },
+      {
+        "field": "isB41",
+        "level": 1,
+        "name": "Chi phí dự phòng rủi ro tín dụng"
+      },
+      {
+        "field": "isA16",
+        "level": 1,
+        "name": "Tổng lợi nhuận kế toán trước thuế"
+      },
+      {
+        "field": "isA19",
+        "level": 1,
+        "name": "Chi phí thuế TNDN"
+      },
+      {
+        "field": "isA17",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hiện hành"
+      },
+      {
+        "field": "isA18",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hoãn lại"
+      },
+      {
+        "field": "isA20",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế thu nhập doanh nghiệp"
+      },
+      {
+        "field": "isA21",
+        "level": 1,
+        "name": "Lợi ích của cổ đông thiểu số"
+      },
+      {
+        "field": "isA22",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế của Công ty mẹ"
+      }
+    ],
+    "Insurance": [
+      {
+        "field": "isI103",
+        "level": 1,
+        "name": "Doanh thu phí bảo hiểm"
+      },
+      {
+        "field": "isI51",
+        "level": 2,
+        "name": "Thu phí bảo hiểm gốc"
+      },
+      {
+        "field": "isI52",
+        "level": 2,
+        "name": "Thu phí nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI104",
+        "level": 2,
+        "name": "Tăng (giảm) dự phòng phí bảo hiểm gốc và nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI53",
+        "level": 1,
+        "name": "Các khoản giảm trừ doanh thu"
+      },
+      {
+        "field": "isI54",
+        "level": 2,
+        "name": "Phí nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isiV1",
+        "level": 2,
+        "name": "Dự phòng phí nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI55",
+        "level": 3,
+        "name": "Giảm phí"
+      },
+      {
+        "field": "isI56",
+        "level": 3,
+        "name": "Hoàn phí"
+      },
+      {
+        "field": "isI57",
+        "level": 2,
+        "name": "Các khoản giảm trừ khác"
+      },
+      {
+        "field": "isI105",
+        "level": 1,
+        "name": "Doanh thu phí bảo hiểm thuần"
+      },
+      {
+        "field": "isI106",
+        "level": 1,
+        "name": "Hoa hồng nhượng tái bảo hiểm và doanh thu khác HĐKD Bảo hiểm"
+      },
+      {
+        "field": "isI59",
+        "level": 2,
+        "name": "Thu hoa hồng nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI60",
+        "level": 2,
+        "name": "Thu khác hoạt động kinh doanh bảo hiểm"
+      },
+      {
+        "field": "isI61",
+        "level": 3,
+        "name": "Thu nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI62",
+        "level": 3,
+        "name": "Thu nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI63",
+        "level": 3,
+        "name": "Thu khác (giám định, đại lý ...)"
+      },
+      {
+        "field": "isI64",
+        "level": 1,
+        "name": "Doanh thu thuần"
+      },
+      {
+        "field": "isiV2",
+        "level": 1,
+        "name": "Chi bồi thường"
+      },
+      {
+        "field": "isiV3",
+        "level": 2,
+        "name": "Tổng chi bồi thường_BH gốc và nhận tái BH"
+      },
+      {
+        "field": "isI65",
+        "level": 3,
+        "name": "Chi bồi thường bảo hiểm gốc, trả tiền bảo hiểm"
+      },
+      {
+        "field": "isI66",
+        "level": 3,
+        "name": "Chi bồi thường nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI67",
+        "level": 2,
+        "name": "Các khoản giảm trừ"
+      },
+      {
+        "field": "isI69",
+        "level": 3,
+        "name": "Thu đòi người thứ ba"
+      },
+      {
+        "field": "isI70",
+        "level": 3,
+        "name": "Thu hàng đã xử lý bồi thường 100%"
+      },
+      {
+        "field": "isI107",
+        "level": 1,
+        "name": "Thu bồi thường nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI71",
+        "level": 1,
+        "name": "Bồi thường thuộc phần trách nhiệm giữ lại"
+      },
+      {
+        "field": "isI108",
+        "level": 1,
+        "name": "Tăng (giảm) dự phòng toán học"
+      },
+      {
+        "field": "isI73",
+        "level": 1,
+        "name": "Tăng (giảm) dự phòng bồi thường"
+      },
+      {
+        "field": "isI109",
+        "level": 2,
+        "name": "Tăng (giảm) dự phòng bồi thường bảo hiểm gốc và nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI110",
+        "level": 2,
+        "name": "Tăng (giảm) dự phòng bồi thường nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI111",
+        "level": 1,
+        "name": "Tổng chi bồi thường bảo hiểm"
+      },
+      {
+        "field": "isI72",
+        "level": 1,
+        "name": "Chi bồi thường từ quỹ dự phòng dao động lớn"
+      },
+      {
+        "field": "isI74",
+        "level": 1,
+        "name": "Trích dự phòng dao động lớn"
+      },
+      {
+        "field": "isI75",
+        "level": 1,
+        "name": "Chi khác hoạt động kinh doanh bảo hiểm"
+      },
+      {
+        "field": "isI76",
+        "level": 2,
+        "name": "Chi khác hoạt động kinh doanh bảo hiểm gốc"
+      },
+      {
+        "field": "isI77",
+        "level": 3,
+        "name": "Chi hoa hồng bảo hiểm gốc"
+      },
+      {
+        "field": "isI78",
+        "level": 3,
+        "name": "Chi đòi người thứ 3"
+      },
+      {
+        "field": "isI79",
+        "level": 3,
+        "name": "Chi xử lý hàng bồi thường 100%"
+      },
+      {
+        "field": "isI80",
+        "level": 3,
+        "name": "Chi đề phòng hạn chế tổn thất"
+      },
+      {
+        "field": "isI81",
+        "level": 3,
+        "name": "Chi giám định, chi đánh giá rủi ro đối tượng được bảo hiểm, chi khác"
+      },
+      {
+        "field": "isI112",
+        "level": 3,
+        "name": "Chi bán hàng"
+      },
+      {
+        "field": "isI82",
+        "level": 3,
+        "name": "Chi khác_KD Bảo hiểm gốc"
+      },
+      {
+        "field": "isI83",
+        "level": 2,
+        "name": "Chi khác hoạt động kinh doanh nhận tái bảo hiểm"
+      },
+      {
+        "field": "isI84",
+        "level": 2,
+        "name": "Chi hoạt động nhượng tái bảo hiểm"
+      },
+      {
+        "field": "isI85",
+        "level": 2,
+        "name": "Chi phí trực tiếp hoạt động kinh doanh khác"
+      },
+      {
+        "field": "isI86",
+        "level": 1,
+        "name": "Tổng chi trực tiếp hoạt động kinh doanh BH"
+      },
+      {
+        "field": "isI87",
+        "level": 1,
+        "name": "Lợi nhuận gộp"
+      },
+      {
+        "field": "isI88",
+        "level": 2,
+        "name": "Thu nhập từ hoạt động ngân hàng"
+      },
+      {
+        "field": "isI89",
+        "level": 2,
+        "name": "Chi phí của hoạt động ngân hàng"
+      },
+      {
+        "field": "isI90",
+        "level": 1,
+        "name": "Thu nhập thuần từ hoạt động ngân hàng"
+      },
+      {
+        "field": "isiV4",
+        "level": 1,
+        "name": "Lợi nhuận từ hoạt động đầu tư bất động sản"
+      },
+      {
+        "field": "isiV5",
+        "level": 1,
+        "name": "Doanh thu kinh doanh bất động sản đầu tư"
+      },
+      {
+        "field": "isiV6",
+        "level": 1,
+        "name": "Giá vốn bất động sản đầu tư"
+      },
+      {
+        "field": "isI93",
+        "level": 1,
+        "name": "Thu nhập thuần từ hoạt động kinh doanh khác"
+      },
+      {
+        "field": "isI91",
+        "level": 2,
+        "name": "Thu nhập từ hoạt động khác"
+      },
+      {
+        "field": "isI92",
+        "level": 2,
+        "name": "Chi phí hoạt động khác"
+      },
+      {
+        "field": "isA9",
+        "level": 1,
+        "name": "Chi phí bán hàng"
+      },
+      {
+        "field": "isA10",
+        "level": 1,
+        "name": "Chi phí quản lý doanh nghiệp"
+      },
+      {
+        "field": "isI94",
+        "level": 2,
+        "name": "Chi phí quản lý doanh nghiệp liên quan trực tiếp đến hoạt động bảo hiểm"
+      },
+      {
+        "field": "isI95",
+        "level": 2,
+        "name": "Chi phí quản lý liên quan trực tiếp đến hoạt động ngân hàng"
+      },
+      {
+        "field": "isI96",
+        "level": 2,
+        "name": "Chi phí quản lý doanh nghiệp liên quan đến các lĩnh vực khác"
+      },
+      {
+        "field": "isI97",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ hoạt động kinh doanh"
+      },
+      {
+        "field": "isI113",
+        "level": 2,
+        "name": "Lỗ thuần từ hoạt động bảo hiểm nhân thọ"
+      },
+      {
+        "field": "isI114",
+        "level": 2,
+        "name": "Lãi thuần từ hoạt động bảo hiểm phi nhân thọ"
+      },
+      {
+        "field": "isI98",
+        "level": 1,
+        "name": "Lợi nhuận thuần hoạt đông ngân hàng"
+      },
+      {
+        "field": "isI99",
+        "level": 1,
+        "name": "Lợi nhuận thuần từ các hoạt động khác"
+      },
+      {
+        "field": "isA6",
+        "level": 1,
+        "name": "Doanh thu hoạt động tài chính"
+      },
+      {
+        "field": "isA7",
+        "level": 1,
+        "name": "Chi phí tài chính"
+      },
+      {
+        "field": "isA102",
+        "level": 1,
+        "name": "Lợi nhuận hoặc lỗ trong công ty liên kết"
+      },
+      {
+        "field": "isI100",
+        "level": 1,
+        "name": "Lợi nhuận hoạt động tài chính"
+      },
+      {
+        "field": "isA12",
+        "level": 1,
+        "name": "Thu nhập khác"
+      },
+      {
+        "field": "isA13",
+        "level": 1,
+        "name": "Chi phí khác"
+      },
+      {
+        "field": "isA14",
+        "level": 1,
+        "name": "Lợi nhuận khác"
+      },
+      {
+        "field": "isA16",
+        "level": 1,
+        "name": "Lợi nhuận kế toán trước thuế"
+      },
+      {
+        "field": "isI101",
+        "level": 1,
+        "name": "Dự phòng đảm bảo cân đối"
+      },
+      {
+        "field": "isA19",
+        "level": 1,
+        "name": "Chi phí thuế TNDN"
+      },
+      {
+        "field": "isA17",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hiện hành"
+      },
+      {
+        "field": "isA18",
+        "level": 2,
+        "name": "Chi phí thuế TNDN hoãn lại"
+      },
+      {
+        "field": "isA20",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế thu nhập doanh nghiệp"
+      },
+      {
+        "field": "isA21",
+        "level": 1,
+        "name": "Lợi ích của cổ đông thiểu số"
+      },
+      {
+        "field": "isA22",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế của Công ty mẹ"
+      },
+      {
+        "field": "isiV7",
+        "level": 1,
+        "name": "Lãi cơ bản trên cổ phiếu"
+      }
+    ]
+  },
+  "BalanceSheet": {
+    "Security": [
+      {
+        "field": "bssV1",
+        "level": 0,
+        "name": "TỔNG CỘNG TÀI SẢN"
+      },
+      {
+        "field": "bsA1",
+        "level": 1,
+        "name": "Tài sản ngắn hạn"
+      },
+      {
+        "field": "bsS214",
+        "level": 2,
+        "name": "Tài sản tài chính ngắn hạn"
+      },
+      {
+        "field": "bsA2",
+        "level": 3,
+        "name": "Tiền và các khoản tương đương tiền"
+      },
+      {
+        "field": "bssV2",
+        "level": 3,
+        "name": "Các khoản đầu tư tài chính ngắn hạn"
+      },
+      {
+        "field": "bssV3",
+        "level": 3,
+        "name": "Các khoản phải thu ngắn hạn"
+      },
+      {
+        "field": "bssV4",
+        "level": 3,
+        "name": "Hàng tồn kho"
+      },
+      {
+        "field": "bsA18",
+        "level": 2,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "bsS227",
+        "level": 3,
+        "name": "Tạm ứng"
+      },
+      {
+        "field": "bsS228",
+        "level": 3,
+        "name": "Vật tư văn phòng, công cụ, dụng cụ"
+      },
+      {
+        "field": "bsA19",
+        "level": 3,
+        "name": "Chi phí trả trước ngắn hạn"
+      },
+      {
+        "field": "bsS229",
+        "level": 3,
+        "name": "Tài sản cầm cố, ký cược, ký quỹ ngắn hạn"
+      },
+      {
+        "field": "bsA20",
+        "level": 3,
+        "name": "Thuế VAT được khấu trừ"
+      },
+      {
+        "field": "bsA21",
+        "level": 3,
+        "name": "Thuế và các khoản khác phải thu Nhà nước"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsA22",
+        "level": 3,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Dự phòng suy giảm giá trị TSNH khác"
+      },
+      {
+        "field": "bsA23",
+        "level": 1,
+        "name": "Tài sản dài hạn"
+      },
+      {
+        "field": "bsA43",
+        "level": 2,
+        "name": "Tài sản tài chính dài hạn"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Các khoản phải thu dài hạn"
+      },
+      {
+        "field": "bsS231",
+        "level": 3,
+        "name": "Các khoản đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "bsA29",
+        "level": 2,
+        "name": "Tài sản cố định"
+      },
+      {
+        "field": "bsA30",
+        "level": 3,
+        "name": "Tài sản cố định hữu hình"
+      },
+      {
+        "field": "bsA33",
+        "level": 3,
+        "name": "Tài sản cố định thuê tài chính"
+      },
+      {
+        "field": "bsA36",
+        "level": 3,
+        "name": "Tài sản cố định vô hình"
+      },
+      {
+        "field": "bsA40",
+        "level": 2,
+        "name": "Bất động sản đầu tư"
+      },
+      {
+        "field": "bsA41",
+        "level": 3,
+        "name": "Nguyên giá bất động sản đầu tư"
+      },
+      {
+        "field": "bsA42",
+        "level": 3,
+        "name": "Hao mòn bất động sản đầu tư"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Đánh giá BĐSĐT theo giá trị hợp lý"
+      },
+      {
+        "field": "bssV9",
+        "level": 2,
+        "name": "Tài sản dở dang dài hạn"
+      },
+      {
+        "field": "bssV10",
+        "level": 3,
+        "name": "Chi phí sản xuất, kinh doanh dở dang dài hạn"
+      },
+      {
+        "field": "bsA163",
+        "level": 3,
+        "name": "Chi phí xây dựng cơ bản dở dang"
+      },
+      {
+        "field": "bsA49",
+        "level": 2,
+        "name": "Tài sản dài hạn khác"
+      },
+      {
+        "field": "bsS236",
+        "level": 3,
+        "name": "Cầm cố, ký quỹ, ký cược dài hạn khác"
+      },
+      {
+        "field": "bsA50",
+        "level": 3,
+        "name": "Chi phí trả trước dài hạn"
+      },
+      {
+        "field": "bsA51",
+        "level": 3,
+        "name": "Tài sản thuế thu nhập hoãn lại"
+      },
+      {
+        "field": "bssV11",
+        "level": 3,
+        "name": "Thiết bị, vật tư, phụ tùng thay thế dài hạn"
+      },
+      {
+        "field": "bsS212",
+        "level": 3,
+        "name": "Tiền nộp Quỹ hỗ trợ thanh toán"
+      },
+      {
+        "field": "bsA52",
+        "level": 3,
+        "name": "Tài sản dài hạn khác"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Lợi thế thương mại"
+      },
+      {
+        "field": "_",
+        "level": 2,
+        "name": "Dự phòng suy giảm giá trị tài sản dài hạn"
+      },
+      {
+        "field": "bsA53",
+        "level": 0,
+        "name": "TỔNG CỘNG NGUỒN VỐN"
+      },
+      {
+        "field": "bsA54",
+        "level": 1,
+        "name": "Nợ phải trả"
+      },
+      {
+        "field": "bsA55",
+        "level": 2,
+        "name": "Nợ ngắn hạn"
+      },
+      {
+        "field": "bsA56",
+        "level": 3,
+        "name": "Vay và nợ ngắn hạn"
+      },
+      {
+        "field": "bssV14",
+        "level": 3,
+        "name": "Vay tài sản tài chính ngắn hạn"
+      },
+      {
+        "field": "bssV15",
+        "level": 3,
+        "name": "Trái phiếu chuyển đổi ngắn hạn"
+      },
+      {
+        "field": "bsS242",
+        "level": 3,
+        "name": "Trái phiếu phát hành ngắn hạn"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Vay quỹ hộ trợ thanh toán"
+      },
+      {
+        "field": "bsA57",
+        "level": 3,
+        "name": "Phải trả người bán"
+      },
+      {
+        "field": "bsA58",
+        "level": 3,
+        "name": "Người mua trả tiền trước"
+      },
+      {
+        "field": "bsA59",
+        "level": 3,
+        "name": "Thuế và các khoản phải nộp Nhà nước"
+      },
+      {
+        "field": "bsA60",
+        "level": 3,
+        "name": "Phải trả người lao động"
+      },
+      {
+        "field": "bsS245",
+        "level": 3,
+        "name": "Các khoản trích nộp phúc lợi nhân viên"
+      },
+      {
+        "field": "bsA61",
+        "level": 3,
+        "name": "Chi phí phải trả"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Phải trả nội bộ"
+      },
+      {
+        "field": "bsS246",
+        "level": 3,
+        "name": "Nhận ký quỹ, ký cược ngắn hạn"
+      },
+      {
+        "field": "bssV18",
+        "level": 3,
+        "name": "Phải trả theo tiến độ kế hoạch hợp đồng xây dựng"
+      },
+      {
+        "field": "bsS135",
+        "level": 3,
+        "name": "Phải trả hoạt động giao dịch chứng khoán"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Phải trả về lỗi giao dịch các tài sản tài chính"
+      },
+      {
+        "field": "bssV20",
+        "level": 3,
+        "name": "Phải trả hộ cổ tức, gốc và lãi trái phiếu"
+      },
+      {
+        "field": "bssV21",
+        "level": 3,
+        "name": "Phải trả tổ chức phát hành chứng khoán"
+      },
+      {
+        "field": "bsA64",
+        "level": 3,
+        "name": "Các khoản phải trả, phải nộp ngắn hạn khác"
+      },
+      {
+        "field": "bsA66",
+        "level": 3,
+        "name": "Quỹ khen thưởng, phúc lợi"
+      },
+      {
+        "field": "bsA167",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện ngắn hạn"
+      },
+      {
+        "field": "bssV22",
+        "level": 3,
+        "name": "Quỹ bình ổn giá"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Dự phòng phải trả ngắn hạn"
+      },
+      {
+        "field": "_",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsA67",
+        "level": 2,
+        "name": "Nợ dài hạn"
+      },
+      {
+        "field": "bssV25",
+        "level": 3,
+        "name": "Phải trả dài hạn người bán"
+      },
+      {
+        "field": "bssV26",
+        "level": 3,
+        "name": "Người mua trả trước dài hạn"
+      },
+      {
+        "field": "bssV27",
+        "level": 3,
+        "name": "Chi phí phải trả dài hạn"
+      },
+      {
+        "field": "bssV28",
+        "level": 3,
+        "name": "Phải trả nội bộ về vốn kinh doanh"
+      },
+      {
+        "field": "bssV29",
+        "level": 3,
+        "name": "Nhận ký quỹ, ký cược dài hạn"
+      },
+      {
+        "field": "bssV30",
+        "level": 3,
+        "name": "Phải trả dài hạn nội bộ"
+      },
+      {
+        "field": "bssV31",
+        "level": 3,
+        "name": "Phải trả dài hạn khác"
+      },
+      {
+        "field": "bssV32",
+        "level": 3,
+        "name": "Vay và nợ dài hạn"
+      },
+      {
+        "field": "bssV33",
+        "level": 3,
+        "name": "Vay tài sản tài chính dài hạn"
+      },
+      {
+        "field": "bssV34",
+        "level": 3,
+        "name": "Trái phiếu chuyển đổi"
+      },
+      {
+        "field": "bssV35",
+        "level": 3,
+        "name": "Trái phiếu phát hành dài hạn"
+      },
+      {
+        "field": "bssV36",
+        "level": 3,
+        "name": "Cổ phiếu ưu đãi"
+      },
+      {
+        "field": "bsA72",
+        "level": 3,
+        "name": "Thuế thu nhập hoãn lại phải trả"
+      },
+      {
+        "field": "bssV37",
+        "level": 3,
+        "name": "Dự phòng trợ cấp mất việc làm"
+      },
+      {
+        "field": "bsA76",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện dài hạn"
+      },
+      {
+        "field": "bsA74",
+        "level": 3,
+        "name": "Dự phòng phải trả dài hạn"
+      },
+      {
+        "field": "bssV38",
+        "level": 3,
+        "name": "Dự phòng bồi thường thiệt hại cho nhà đầu tư"
+      },
+      {
+        "field": "bssV39",
+        "level": 3,
+        "name": "Quỹ phát triển khoa học và công nghệ"
+      },
+      {
+        "field": "bssV40",
+        "level": 1,
+        "name": "Vốn chủ sở hữu"
+      },
+      {
+        "field": "bssV41",
+        "level": 2,
+        "name": "Vốn và các quỹ"
+      },
+      {
+        "field": "bssV42",
+        "level": 3,
+        "name": "Vốn đầu tư của chủ sở hữu"
+      },
+      {
+        "field": "bsA84",
+        "level": 3,
+        "name": "Chênh lệch đánh giá lại tài sản"
+      },
+      {
+        "field": "bsA85",
+        "level": 3,
+        "name": "Chênh lệch tỷ giá hối đoái"
+      },
+      {
+        "field": "bsS253",
+        "level": 3,
+        "name": "Quỹ dự trự bổ sung vốn điều lệ"
+      },
+      {
+        "field": "bssV43",
+        "level": 3,
+        "name": "Quỹ đầu tư phát triển"
+      },
+      {
+        "field": "bsA87",
+        "level": 3,
+        "name": "Quỹ dự phòng tài chính"
+      },
+      {
+        "field": "bsA89",
+        "level": 3,
+        "name": "Quỹ khác thuộc vốn chủ sở hữu"
+      },
+      {
+        "field": "bsA90",
+        "level": 3,
+        "name": "Lợi nhuận sau thuế chưa phân phối"
+      },
+      {
+        "field": "bsA210",
+        "level": 3,
+        "name": "Lợi ích cổ đông không kiểm soát"
+      },
+      {
+        "field": "bssV44",
+        "level": 2,
+        "name": "Nguồn kinh phí và quỹ khác"
+      },
+      {
+        "field": "bssV45",
+        "level": 3,
+        "name": "Vốn ngân sách nhà nước"
+      },
+      {
+        "field": "bssV46",
+        "level": 3,
+        "name": "Nguồn kinh phí đã hình thành TSCĐ"
+      },
+      {
+        "field": "bssV47",
+        "level": 3,
+        "name": "Quỹ khen thưởng, phúc lợi (trước 2010)"
+      },
+      {
+        "field": "bssV48",
+        "level": 1,
+        "name": "Lợi ích của cổ đông không kiểm soát (trước 2015)"
+      },
+      {
+        "field": "bssV49",
+        "level": 0,
+        "name": "LỢI  NHUẬN ĐÃ PHÂN PHỐI CHO NHÀ ĐẦU TƯ"
+      },
+      {
+        "field": "bssV50",
+        "level": 2,
+        "name": "Lợi nhuận đã phân phối cho Nhà đầu tư trong năm"
+      }
+    ],
+    "General": [
+      {
+        "field": "bsA1",
+        "level": 1,
+        "name": "Tài sản ngắn hạn"
+      },
+      {
+        "field": "bsA2",
+        "level": 2,
+        "name": "Tiền và các khoản tương đương tiền"
+      },
+      {
+        "field": "bsA3",
+        "level": 3,
+        "name": "Tiền"
+      },
+      {
+        "field": "bsA4",
+        "level": 3,
+        "name": "Các khoản tương đương tiền"
+      },
+      {
+        "field": "bsA5",
+        "level": 2,
+        "name": "Các khoản đầu tư tài chính ngắn hạn"
+      },
+      {
+        "field": "bsA6",
+        "level": 3,
+        "name": "Đầu tư ngắn hạn"
+      },
+      {
+        "field": "bsA7",
+        "level": 3,
+        "name": "Dự phòng giảm giá đầu tư ngắn hạn"
+      },
+      {
+        "field": "bsB108",
+        "level": 3,
+        "name": "Đầu tư giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "bsA8",
+        "level": 2,
+        "name": "Các khoản phải thu ngắn hạn"
+      },
+      {
+        "field": "bsA9",
+        "level": 3,
+        "name": "Phải thu khách hàng"
+      },
+      {
+        "field": "bsA10",
+        "level": 3,
+        "name": "Trả trước cho người bán"
+      },
+      {
+        "field": "bsA11",
+        "level": 3,
+        "name": "Phải thu nội bộ ngắn hạn"
+      },
+      {
+        "field": "bsA12",
+        "level": 3,
+        "name": "Phải thu theo tiến độ kế hoạch hợp đồng xây dựng"
+      },
+      {
+        "field": "bsA159",
+        "level": 3,
+        "name": "Phải thu về cho vay ngắn hạn"
+      },
+      {
+        "field": "bsA13",
+        "level": 3,
+        "name": "Các khoản phải thu khác"
+      },
+      {
+        "field": "bsA14",
+        "level": 3,
+        "name": "Dự phòng phải thu ngắn hạn khó đòi"
+      },
+      {
+        "field": "bsI141",
+        "level": 3,
+        "name": "Tài sản thiếu chờ xử lý"
+      },
+      {
+        "field": "bsA15",
+        "level": 2,
+        "name": "Hàng tồn kho"
+      },
+      {
+        "field": "bsA16",
+        "level": 3,
+        "name": "Hàng tồn kho"
+      },
+      {
+        "field": "bsA17",
+        "level": 3,
+        "name": "Dự phòng giảm giá hàng tồn kho"
+      },
+      {
+        "field": "bsA18",
+        "level": 2,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "bsA19",
+        "level": 3,
+        "name": "Chi phí trả trước ngắn hạn"
+      },
+      {
+        "field": "bsA20",
+        "level": 3,
+        "name": "Thuế GTGT được khấu trừ"
+      },
+      {
+        "field": "bsA21",
+        "level": 3,
+        "name": "Thuế và các khoản khác phải thu Nhà nước"
+      },
+      {
+        "field": "bsA160",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsA22",
+        "level": 3,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "bsA23",
+        "level": 1,
+        "name": "Tài sản dài hạn"
+      },
+      {
+        "field": "bsA24",
+        "level": 2,
+        "name": "Các khoản phải thu dài hạn"
+      },
+      {
+        "field": "bsA25",
+        "level": 3,
+        "name": "Phải thu dài hạn của khách hàng"
+      },
+      {
+        "field": "bsA161",
+        "level": 3,
+        "name": "Trả trước dài hạn người bán"
+      },
+      {
+        "field": "bsS134",
+        "level": 3,
+        "name": "Vốn kinh doanh ở đơn vị trực thuộc"
+      },
+      {
+        "field": "bsA26",
+        "level": 3,
+        "name": "Phải thu dài hạn nội bộ"
+      },
+      {
+        "field": "bsA162",
+        "level": 3,
+        "name": "Phải thu về cho vay dài hạn"
+      },
+      {
+        "field": "bsA27",
+        "level": 3,
+        "name": "Phải thu dài hạn khác"
+      },
+      {
+        "field": "bsA28",
+        "level": 3,
+        "name": "Dự phòng phải thu dài hạn khó đòi"
+      },
+      {
+        "field": "bsA29",
+        "level": 2,
+        "name": "Tài sản cố định"
+      },
+      {
+        "field": "bsA30",
+        "level": 3,
+        "name": "Tài sản cố định hữu hình"
+      },
+      {
+        "field": "bsA33",
+        "level": 3,
+        "name": "Tài sản cố định thuê tài chính"
+      },
+      {
+        "field": "bsA36",
+        "level": 3,
+        "name": "Tài sản cố định vô hình"
+      },
+      {
+        "field": "bsA40",
+        "level": 2,
+        "name": "Bất động sản đầu tư"
+      },
+      {
+        "field": "bsA41",
+        "level": 3,
+        "name": "Nguyên giá bất động sản đầu tư"
+      },
+      {
+        "field": "bsA42",
+        "level": 3,
+        "name": "Hao mòn bất động sản đầu tư"
+      },
+      {
+        "field": "bsA163",
+        "level": 2,
+        "name": "Tài sản dở dang dài hạn"
+      },
+      {
+        "field": "bsA164",
+        "level": 3,
+        "name": "Chi phí sản xuất, kinh doanh dở dang dài hạn"
+      },
+      {
+        "field": "bsA188",
+        "level": 3,
+        "name": "Chi phí xây dựng cơ bản dở dang"
+      },
+      {
+        "field": "bsA43",
+        "level": 2,
+        "name": "Các khoản đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "bsA44",
+        "level": 3,
+        "name": "Đầu tư vào công ty con"
+      },
+      {
+        "field": "bsA45",
+        "level": 3,
+        "name": "Đầu tư vào công ty liên kết, liên doanh"
+      },
+      {
+        "field": "bsA46",
+        "level": 3,
+        "name": "Đầu tư dài hạn khác"
+      },
+      {
+        "field": "bsA47",
+        "level": 3,
+        "name": "Dự phòng giảm giá đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "bsA165",
+        "level": 3,
+        "name": "Đầu tư dài hạn giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "bsA49",
+        "level": 2,
+        "name": "Tài sản dài hạn khác"
+      },
+      {
+        "field": "bsA50",
+        "level": 3,
+        "name": "Chi phí trả trước dài hạn"
+      },
+      {
+        "field": "bsA51",
+        "level": 3,
+        "name": "Tài sản thuế thu nhập hoãn lại"
+      },
+      {
+        "field": "bsA166",
+        "level": 3,
+        "name": "Thiết bị, vật tư, phụ tùng thay thế dài hạn"
+      },
+      {
+        "field": "bsA52",
+        "level": 3,
+        "name": "Tài sản dài hạn khác"
+      },
+      {
+        "field": "bsA209",
+        "level": 3,
+        "name": "Lợi thế thương mại"
+      },
+      {
+        "field": "bsA53",
+        "level": 0,
+        "name": "TỔNG CỘNG TÀI SẢN"
+      },
+      {
+        "field": "bsA54",
+        "level": 1,
+        "name": "Nợ phải trả"
+      },
+      {
+        "field": "bsA55",
+        "level": 2,
+        "name": "Nợ ngắn hạn"
+      },
+      {
+        "field": "bsA56",
+        "level": 3,
+        "name": "Vay và nợ ngắn hạn"
+      },
+      {
+        "field": "bsA57",
+        "level": 3,
+        "name": "Phải trả người bán"
+      },
+      {
+        "field": "bsA58",
+        "level": 3,
+        "name": "Người mua trả tiền trước"
+      },
+      {
+        "field": "bsA59",
+        "level": 3,
+        "name": "Thuế và các khoản phải nộp Nhà nước"
+      },
+      {
+        "field": "bsA60",
+        "level": 3,
+        "name": "Phải trả người lao động"
+      },
+      {
+        "field": "bsA61",
+        "level": 3,
+        "name": "Chi phí phải trả"
+      },
+      {
+        "field": "bsA62",
+        "level": 3,
+        "name": "Phải trả nội bộ"
+      },
+      {
+        "field": "bsA63",
+        "level": 3,
+        "name": "Phải trả theo tiến độ kế hoạch hợp đồng xây dựng"
+      },
+      {
+        "field": "bsA64",
+        "level": 3,
+        "name": "Các khoản phải trả, phải nộp ngắn hạn khác"
+      },
+      {
+        "field": "bsA66",
+        "level": 3,
+        "name": "Quỹ khen thưởng, phúc lợi"
+      },
+      {
+        "field": "bsA167",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện ngắn hạn"
+      },
+      {
+        "field": "bsA65",
+        "level": 3,
+        "name": "Dự phòng phải trả ngắn hạn"
+      },
+      {
+        "field": "bsA168",
+        "level": 3,
+        "name": "Quỹ bình ổn giá"
+      },
+      {
+        "field": "bsA169",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsA67",
+        "level": 2,
+        "name": "Nợ dài hạn"
+      },
+      {
+        "field": "bsA68",
+        "level": 3,
+        "name": "Phải trả dài hạn người bán"
+      },
+      {
+        "field": "bsA170",
+        "level": 3,
+        "name": "Người mua trả trước dài hạn"
+      },
+      {
+        "field": "bsA171",
+        "level": 3,
+        "name": "Chi phí phải trả dài hạn"
+      },
+      {
+        "field": "bsA172",
+        "level": 3,
+        "name": "Phải trả nội bộ về vốn kinh doanh"
+      },
+      {
+        "field": "bsA69",
+        "level": 3,
+        "name": "Phải trả dài hạn nội bộ"
+      },
+      {
+        "field": "bsA70",
+        "level": 3,
+        "name": "Phải trả dài hạn khác"
+      },
+      {
+        "field": "bsA71",
+        "level": 3,
+        "name": "Vay và nợ dài hạn"
+      },
+      {
+        "field": "bsA173",
+        "level": 3,
+        "name": "Trái phiếu chuyển đổi"
+      },
+      {
+        "field": "bsA174",
+        "level": 3,
+        "name": "Cổ phiếu ưu đãi"
+      },
+      {
+        "field": "bsA72",
+        "level": 3,
+        "name": "Thuế thu nhập hoãn lại phải trả"
+      },
+      {
+        "field": "bsA73",
+        "level": 3,
+        "name": "Dự phòng trợ cấp mất việc làm"
+      },
+      {
+        "field": "bsA76",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện dài hạn"
+      },
+      {
+        "field": "bsA77",
+        "level": 3,
+        "name": "Quỹ phát triển khoa học và công nghệ"
+      },
+      {
+        "field": "bsA74",
+        "level": 3,
+        "name": "Dự phòng phải trả dài hạn"
+      },
+      {
+        "field": "bsA78",
+        "level": 1,
+        "name": "Vốn chủ sở hữu"
+      },
+      {
+        "field": "bsA79",
+        "level": 2,
+        "name": "Vốn và các quỹ"
+      },
+      {
+        "field": "bsA80",
+        "level": 3,
+        "name": "Vốn góp"
+      },
+      {
+        "field": "bsA81",
+        "level": 3,
+        "name": "Thặng dư vốn cổ phần"
+      },
+      {
+        "field": "bsA176",
+        "level": 3,
+        "name": "Quyền chọn chuyển đổi trái phiếu"
+      },
+      {
+        "field": "bsA82",
+        "level": 3,
+        "name": "Vốn khác của chủ sở hữu"
+      },
+      {
+        "field": "bsA83",
+        "level": 3,
+        "name": "Cổ phiếu quỹ"
+      },
+      {
+        "field": "bsA84",
+        "level": 3,
+        "name": "Chênh lệch đánh giá lại tài sản"
+      },
+      {
+        "field": "bsA85",
+        "level": 3,
+        "name": "Chênh lệch tỷ giá hối đoái"
+      },
+      {
+        "field": "bsA86",
+        "level": 3,
+        "name": "Quỹ đầu tư phát triển"
+      },
+      {
+        "field": "bsA87",
+        "level": 3,
+        "name": "Quỹ dự phòng tài chính"
+      },
+      {
+        "field": "bsA89",
+        "level": 3,
+        "name": "Quỹ khác thuộc vốn chủ sở hữu"
+      },
+      {
+        "field": "bsA90",
+        "level": 3,
+        "name": "Lợi nhuận sau thuế chưa phân phối"
+      },
+      {
+        "field": "bsA210",
+        "level": 3,
+        "name": "Lợi ích cổ đông không kiểm soát"
+      },
+      {
+        "field": "bsA91",
+        "level": 3,
+        "name": "Quỹ hỗ trợ sắp xếp doanh nghiệp"
+      },
+      {
+        "field": "bsA93",
+        "level": 3,
+        "name": "Nguồn vốn đầu tư XDCB"
+      },
+      {
+        "field": "bsA92",
+        "level": 2,
+        "name": "Nguồn kinh phí và quỹ khác"
+      },
+      {
+        "field": "bsA94",
+        "level": 3,
+        "name": "Vốn ngân sách nhà nước"
+      },
+      {
+        "field": "bsA211",
+        "level": 3,
+        "name": "Nguồn kinh phí đã hình thành TSCĐ"
+      },
+      {
+        "field": "bsA96",
+        "level": 0,
+        "name": "TỔNG CỘNG NGUỒN VỐN"
+      }
+    ],
+    "Bank": [
+      {
+        "field": "bsaV1",
+        "level": 0,
+        "name": "TỔNG CỘNG TÀI SẢN"
+      },
+      {
+        "field": "bsA2",
+        "level": 1,
+        "name": "Tiền mặt, vàng bạc, đá quí"
+      },
+      {
+        "field": "bsB97",
+        "level": 1,
+        "name": "Tiền gửi tại NHNN"
+      },
+      {
+        "field": "bsB98",
+        "level": 1,
+        "name": "Tiền, vàng gửi tại các TCTD khác và cho vay các TCTD khác"
+      },
+      {
+        "field": "bsB258",
+        "level": 2,
+        "name": "Tiền gửi tại các TCTD khác"
+      },
+      {
+        "field": "bsB259",
+        "level": 2,
+        "name": "Cho vay các TCTD khác"
+      },
+      {
+        "field": "bsB260",
+        "level": 2,
+        "name": "Dự phòng rủi ro"
+      },
+      {
+        "field": "bsB99",
+        "level": 1,
+        "name": "Chứng khoán kinh doanh"
+      },
+      {
+        "field": "bsB100",
+        "level": 2,
+        "name": "Chứng khoán kinh doanh"
+      },
+      {
+        "field": "bsB101",
+        "level": 2,
+        "name": "Dự phòng giảm giá chứng khoán kinh doanh"
+      },
+      {
+        "field": "bsB102",
+        "level": 1,
+        "name": "Các công cụ chứng khoán phái sinh và các tài sản tài chính khác"
+      },
+      {
+        "field": "bsB103",
+        "level": 1,
+        "name": "Cho vay khách hàng"
+      },
+      {
+        "field": "bsB104",
+        "level": 2,
+        "name": "Cho vay khách hàng"
+      },
+      {
+        "field": "bsB105",
+        "level": 2,
+        "name": "Dự phòng rủi ro cho vay khách hàng"
+      },
+      {
+        "field": "bsaV2",
+        "level": 1,
+        "name": "Hoạt động mua nợ"
+      },
+      {
+        "field": "bsB262",
+        "level": 2,
+        "name": "Mua nợ"
+      },
+      {
+        "field": "bsB263",
+        "level": 2,
+        "name": "Dự phòng rủi ro hoạt động mua nợ"
+      },
+      {
+        "field": "bsB106",
+        "level": 1,
+        "name": "Chứng khoán đầu tư"
+      },
+      {
+        "field": "bsB107",
+        "level": 2,
+        "name": "Sẵn sàng để bán"
+      },
+      {
+        "field": "bsB108",
+        "level": 2,
+        "name": "Đầu tư giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "bsB109",
+        "level": 2,
+        "name": "Dự phòng giảm giá chứng khoán đầu tư"
+      },
+      {
+        "field": "bsA43",
+        "level": 1,
+        "name": "Góp vốn, đầu tư dài hạn"
+      },
+      {
+        "field": "bsA44",
+        "level": 2,
+        "name": "Đầu tư vào công ty con"
+      },
+      {
+        "field": "bsA45",
+        "level": 2,
+        "name": "Đầu tư vào công ty liên doanh, liên kết"
+      },
+      {
+        "field": "bsA276",
+        "level": 3,
+        "name": "Góp vốn liên doanh"
+      },
+      {
+        "field": "bsA277",
+        "level": 3,
+        "name": "Đầu tư vào công ty liên kết"
+      },
+      {
+        "field": "bsA46",
+        "level": 2,
+        "name": "Đầu tư dài hạn khác"
+      },
+      {
+        "field": "bsA47",
+        "level": 2,
+        "name": "Dự phòng giảm giá đầu tư dài hạn"
+      },
+      {
+        "field": "bsA29",
+        "level": 1,
+        "name": "Tài sản cố định"
+      },
+      {
+        "field": "bsA30",
+        "level": 2,
+        "name": "Tài sản cố định hữu hình"
+      },
+      {
+        "field": "bsA31",
+        "level": 3,
+        "name": "Nguyên giá TSCĐHH"
+      },
+      {
+        "field": "bsA32",
+        "level": 3,
+        "name": "Hao mòn TSCĐHH"
+      },
+      {
+        "field": "bsA33",
+        "level": 2,
+        "name": "Tài sản cố định thuê tài chính"
+      },
+      {
+        "field": "bsA34",
+        "level": 3,
+        "name": "Nguyên giá TSCĐTTC"
+      },
+      {
+        "field": "bsA35",
+        "level": 3,
+        "name": "Hao mòn TSCĐTTC"
+      },
+      {
+        "field": "bsA36",
+        "level": 2,
+        "name": "Tài sản cố định vô hình"
+      },
+      {
+        "field": "bsA37",
+        "level": 3,
+        "name": "Nguyên giá TSCĐVH"
+      },
+      {
+        "field": "bsA38",
+        "level": 3,
+        "name": "Hao mòn TSCĐVH"
+      },
+      {
+        "field": "bsA40",
+        "level": 1,
+        "name": "Bất động sản đầu tư"
+      },
+      {
+        "field": "bsA41",
+        "level": 2,
+        "name": "Nguyên giá bất động sản đầu tư"
+      },
+      {
+        "field": "bsA42",
+        "level": 2,
+        "name": "Hao mòn bất động sản đầu tư"
+      },
+      {
+        "field": "bsB110",
+        "level": 1,
+        "name": "Tài sản Có khác"
+      },
+      {
+        "field": "bsB264",
+        "level": 2,
+        "name": "Các khoản phải thu"
+      },
+      {
+        "field": "bsB265",
+        "level": 2,
+        "name": "Các khoản lãi, phí phải thu"
+      },
+      {
+        "field": "bsB266",
+        "level": 2,
+        "name": "Tài sản thuế TNDN hoãn lại"
+      },
+      {
+        "field": "bsB267",
+        "level": 2,
+        "name": "Tài sản có khác"
+      },
+      {
+        "field": "bsB268",
+        "level": 3,
+        "name": "Trong đó: Lợi thế thương mại"
+      },
+      {
+        "field": "bsB269",
+        "level": 2,
+        "name": "Dự phòng rủi ro cho các tài sản Có nội bảng khác"
+      },
+      {
+        "field": "bsA53",
+        "level": 0,
+        "name": "TỔNG CỘNG NGUỒN VỐN"
+      },
+      {
+        "field": "bsA54",
+        "level": 1,
+        "name": "Nợ phải trả"
+      },
+      {
+        "field": "bsB111",
+        "level": 1,
+        "name": "Các khoản nợ Chính phủ và NHNN"
+      },
+      {
+        "field": "bsB112",
+        "level": 1,
+        "name": "Tiền gửi và vay các TCTD khác"
+      },
+      {
+        "field": "bsB270",
+        "level": 2,
+        "name": "Tiền gửi của các TCTD khác"
+      },
+      {
+        "field": "bsB271",
+        "level": 2,
+        "name": "Vay các TCTD khác"
+      },
+      {
+        "field": "bsB113",
+        "level": 1,
+        "name": "Tiền gửi của khách hàng"
+      },
+      {
+        "field": "bsaV3",
+        "level": 1,
+        "name": "Các công cụ tài chính phái sinh và các khoản nợ tài chính khác"
+      },
+      {
+        "field": "bsB115",
+        "level": 1,
+        "name": "Vốn tài trợ, uỷ thác đầu tư, cho vay TCTD chịu rủi ro"
+      },
+      {
+        "field": "bsB116",
+        "level": 1,
+        "name": "Phát hành giấy tờ có giá"
+      },
+      {
+        "field": "bsB117",
+        "level": 1,
+        "name": "Các khoản nợ khác"
+      },
+      {
+        "field": "bsB272",
+        "level": 2,
+        "name": "Các khoản lãi, phí phải trả"
+      },
+      {
+        "field": "bsB273",
+        "level": 2,
+        "name": "Thuế TNDN hoãn lại phải trả"
+      },
+      {
+        "field": "bsB274",
+        "level": 2,
+        "name": "Các khoản phải trả và công nợ khác"
+      },
+      {
+        "field": "bsB275",
+        "level": 2,
+        "name": "Dự phòng rủi ro khác"
+      },
+      {
+        "field": "bsA78",
+        "level": 1,
+        "name": "Vốn chủ sở hữu"
+      },
+      {
+        "field": "bsB118",
+        "level": 1,
+        "name": "Vốn và các quỹ"
+      },
+      {
+        "field": "bsA80",
+        "level": 2,
+        "name": "Vốn góp"
+      },
+      {
+        "field": "bsB119",
+        "level": 2,
+        "name": "Nguồn vốn đầu tư XDCB"
+      },
+      {
+        "field": "bsbV1",
+        "level": 2,
+        "name": "Thặng dư vốn cổ phần"
+      },
+      {
+        "field": "bsA83",
+        "level": 2,
+        "name": "Cổ phiếu quỹ"
+      },
+      {
+        "field": "bsB120",
+        "level": 2,
+        "name": "Cổ phiếu ưu đãi"
+      },
+      {
+        "field": "bsA82",
+        "level": 2,
+        "name": "Vốn khác của chủ sở hữu"
+      },
+      {
+        "field": "bsB121",
+        "level": 1,
+        "name": "Các Quỹ"
+      },
+      {
+        "field": "bsA85",
+        "level": 1,
+        "name": "Chênh lệch tỷ giá hối đoái"
+      },
+      {
+        "field": "bsA84",
+        "level": 1,
+        "name": "Chênh lệch đánh giá lại tài sản"
+      },
+      {
+        "field": "bsA90",
+        "level": 1,
+        "name": "Lợi nhuận sau thuế chưa phân phối"
+      },
+      {
+        "field": "bsaV4",
+        "level": 2,
+        "name": "Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối kỳ trước"
+      },
+      {
+        "field": "bsaV5",
+        "level": 2,
+        "name": "Lợi nhuận sau thuế chưa phân phối kỳ này"
+      },
+      {
+        "field": "bsaV6",
+        "level": 1,
+        "name": "Lợi ích cổ đông không kiểm soát"
+      },
+      {
+        "field": "bsB157",
+        "level": 0,
+        "name": "Nghĩa vụ nợ tiềm ẩn"
+      },
+      {
+        "field": "bsB122",
+        "level": 1,
+        "name": "Thư tín dụng"
+      },
+      {
+        "field": "bsB123",
+        "level": 1,
+        "name": "Thư tín dụng trả ngay"
+      },
+      {
+        "field": "bsB124",
+        "level": 1,
+        "name": "Thư tín dụng trả chậm"
+      },
+      {
+        "field": "bsB125",
+        "level": 1,
+        "name": "Thư tín dụng khác"
+      },
+      {
+        "field": "bsB126",
+        "level": 1,
+        "name": "Bảo lãnh tín dụng"
+      },
+      {
+        "field": "bsB158",
+        "level": 1,
+        "name": "Bảo lãnh vay vốn"
+      },
+      {
+        "field": "bsB127",
+        "level": 1,
+        "name": "Bảo lãnh thanh toán"
+      },
+      {
+        "field": "bsB128",
+        "level": 1,
+        "name": "Bảo lãnh thực hiện hợp đồng"
+      },
+      {
+        "field": "bsB129",
+        "level": 1,
+        "name": "Bảo lãnh dự thầu"
+      },
+      {
+        "field": "bsB130",
+        "level": 1,
+        "name": "Bảo lãnh xuất khẩu"
+      },
+      {
+        "field": "bsB131",
+        "level": 1,
+        "name": "Bảo lãnh khác"
+      },
+      {
+        "field": "bsB132",
+        "level": 0,
+        "name": "Cam kết tín dụng"
+      },
+      {
+        "field": "bsB179",
+        "level": 1,
+        "name": "Cam kết trong giao dịch hối đoái"
+      },
+      {
+        "field": "bsB180",
+        "level": 2,
+        "name": "Cam kết mua ngoại tệ"
+      },
+      {
+        "field": "bsB181",
+        "level": 2,
+        "name": "Cam kết bán ngoại tệ"
+      },
+      {
+        "field": "bsB182",
+        "level": 2,
+        "name": "Cam kết hoán đổi ngoại tệ"
+      },
+      {
+        "field": "bsB183",
+        "level": 2,
+        "name": "Cam kết giao dịch tương lại"
+      },
+      {
+        "field": "bsB184",
+        "level": 1,
+        "name": "Cam kết cho vay không hủy ngang"
+      },
+      {
+        "field": "bsB185",
+        "level": 1,
+        "name": "Cam kết trong nghiệp vụ L/C"
+      },
+      {
+        "field": "bsB186",
+        "level": 1,
+        "name": "Cam kết khác"
+      }
+    ],
+    "Insurance": [
+      {
+        "field": "bsiV1",
+        "level": 0,
+        "name": "TỔNG CỘNG TÀI SẢN"
+      },
+      {
+        "field": "bsA1",
+        "level": 1,
+        "name": "Tài sản ngắn hạn"
+      },
+      {
+        "field": "bsA2",
+        "level": 2,
+        "name": "Tiền và các khoản tương đương tiền"
+      },
+      {
+        "field": "bsA3",
+        "level": 3,
+        "name": "Tiền"
+      },
+      {
+        "field": "bsA4",
+        "level": 3,
+        "name": "Các khoản tương đương tiền"
+      },
+      {
+        "field": "bsA5",
+        "level": 2,
+        "name": "Các khoản đầu tư tài chính ngắn hạn"
+      },
+      {
+        "field": "bsA6",
+        "level": 3,
+        "name": "Đầu tư ngắn hạn"
+      },
+      {
+        "field": "bsA7",
+        "level": 3,
+        "name": "Dự phòng giảm giá đầu tư ngắn hạn"
+      },
+      {
+        "field": "bsB108",
+        "level": 3,
+        "name": "Đầu tư giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "bsA8",
+        "level": 2,
+        "name": "Các khoản phải thu ngắn hạn"
+      },
+      {
+        "field": "bsA9",
+        "level": 3,
+        "name": "Phải thu khách hàng"
+      },
+      {
+        "field": "bsA10",
+        "level": 3,
+        "name": "Trả trước cho người bán"
+      },
+      {
+        "field": "bsI139",
+        "level": 3,
+        "name": "Tạm ứng"
+      },
+      {
+        "field": "bsA11",
+        "level": 3,
+        "name": "Phải thu nội bộ ngắn hạn"
+      },
+      {
+        "field": "bsA12",
+        "level": 3,
+        "name": "Phải thu theo tiến độ kế hoạch hợp đồng xây dựng"
+      },
+      {
+        "field": "bsA159",
+        "level": 3,
+        "name": "Phải thu về cho vay ngắn hạn"
+      },
+      {
+        "field": "bsA13",
+        "level": 3,
+        "name": "Các khoản phải thu khác"
+      },
+      {
+        "field": "bsA14",
+        "level": 3,
+        "name": "Dự phòng phải thu ngắn hạn khó đòi"
+      },
+      {
+        "field": "bsA15",
+        "level": 2,
+        "name": "Hàng tồn kho"
+      },
+      {
+        "field": "bsA16",
+        "level": 3,
+        "name": "Hàng tồn kho"
+      },
+      {
+        "field": "bsA17",
+        "level": 3,
+        "name": "Dự phòng giảm giá hàng tồn kho"
+      },
+      {
+        "field": "bsA18",
+        "level": 2,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "bsA19",
+        "level": 3,
+        "name": "Chi phí trả trước ngắn hạn"
+      },
+      {
+        "field": "bsI141",
+        "level": 3,
+        "name": "Tài sản thiếu chờ xử lý"
+      },
+      {
+        "field": "bsiV2",
+        "level": 3,
+        "name": "Các khoản thế chấp, ký quỹ, ký cược"
+      },
+      {
+        "field": "bsA160",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsA20",
+        "level": 3,
+        "name": "Thuế GTGT được khấu trừ"
+      },
+      {
+        "field": "bsA21",
+        "level": 3,
+        "name": "Thuế và các khoản khác phải thu Nhà nước"
+      },
+      {
+        "field": "bsA22",
+        "level": 3,
+        "name": "Tài sản ngắn hạn khác"
+      },
+      {
+        "field": "bsI192",
+        "level": 2,
+        "name": "Tài sản tái bảo hiểm"
+      },
+      {
+        "field": "bsI193",
+        "level": 3,
+        "name": "Dự phòng phí nhượng tái bảo hiểm"
+      },
+      {
+        "field": "bsI194",
+        "level": 3,
+        "name": "Dự phòng bồi thường nhượng tái bảo hiểm"
+      },
+      {
+        "field": "bsI143",
+        "level": 1,
+        "name": "Cho vay khách hàng"
+      },
+      {
+        "field": "bsI144",
+        "level": 2,
+        "name": "Cho vay khách hàng"
+      },
+      {
+        "field": "bsiV3",
+        "level": 2,
+        "name": "Dự phòng rủi ro cho vay khách hàng"
+      },
+      {
+        "field": "bsA23",
+        "level": 1,
+        "name": "Tài sản dài hạn"
+      },
+      {
+        "field": "bsA24",
+        "level": 2,
+        "name": "Các khoản phải thu dài hạn"
+      },
+      {
+        "field": "bsA25",
+        "level": 3,
+        "name": "Phải thu dài hạn của khách hàng"
+      },
+      {
+        "field": "bsA161",
+        "level": 3,
+        "name": "Trả trước dài hạn người bán"
+      },
+      {
+        "field": "bsS134",
+        "level": 3,
+        "name": "Vốn kinh doanh ở đơn vị trực thuộc"
+      },
+      {
+        "field": "bsA26",
+        "level": 3,
+        "name": "Phải thu dài hạn nội bộ"
+      },
+      {
+        "field": "bsA162",
+        "level": 3,
+        "name": "Phải thu về cho vay dài hạn"
+      },
+      {
+        "field": "bsA27",
+        "level": 3,
+        "name": "Phải thu dài hạn khác"
+      },
+      {
+        "field": "bsA28",
+        "level": 3,
+        "name": "Dự phòng phải thu dài hạn khó đòi"
+      },
+      {
+        "field": "bsA29",
+        "level": 2,
+        "name": "Tài sản cố định"
+      },
+      {
+        "field": "bsA30",
+        "level": 3,
+        "name": "Tài sản cố định hữu hình"
+      },
+      {
+        "field": "bsA33",
+        "level": 3,
+        "name": "Tài sản cố định thuê tài chính"
+      },
+      {
+        "field": "bsA36",
+        "level": 3,
+        "name": "Tài sản cố định vô hình"
+      },
+      {
+        "field": "bsA40",
+        "level": 2,
+        "name": "Bất động sản đầu tư"
+      },
+      {
+        "field": "bsA41",
+        "level": 3,
+        "name": "Nguyên giá bất động sản đầu tư"
+      },
+      {
+        "field": "bsA42",
+        "level": 3,
+        "name": "Hao mòn bất động sản đầu tư"
+      },
+      {
+        "field": "bsA163",
+        "level": 2,
+        "name": "Tài sản dở dang dài hạn"
+      },
+      {
+        "field": "bsA164",
+        "level": 3,
+        "name": "Chi phí sản xuất, kinh doanh dở dang dài hạn"
+      },
+      {
+        "field": "bsA188",
+        "level": 3,
+        "name": "Chi phí xây dựng cơ bản dở dang"
+      },
+      {
+        "field": "bsA43",
+        "level": 2,
+        "name": "Các khoản đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "bsA44",
+        "level": 3,
+        "name": "Đầu tư vào công ty con"
+      },
+      {
+        "field": "bsA45",
+        "level": 3,
+        "name": "Góp vốn liên doanh"
+      },
+      {
+        "field": "bsA46",
+        "level": 3,
+        "name": "Đầu tư dài hạn khác"
+      },
+      {
+        "field": "bsA47",
+        "level": 3,
+        "name": "Dự phòng giảm giá đầu tư tài chính dài hạn"
+      },
+      {
+        "field": "bsA165",
+        "level": 3,
+        "name": "Đầu tư dài hạn giữ đến ngày đáo hạn"
+      },
+      {
+        "field": "bsA49",
+        "level": 2,
+        "name": "Tài sản dài hạn khác"
+      },
+      {
+        "field": "bsI146",
+        "level": 3,
+        "name": "Tài sản ký quỹ dài hạn"
+      },
+      {
+        "field": "bsA50",
+        "level": 3,
+        "name": "Chi phí trả trước dài hạn"
+      },
+      {
+        "field": "bsA52",
+        "level": 3,
+        "name": "Cầm cố, ký quỹ, ký cược dài hạn khác"
+      },
+      {
+        "field": "bsA51",
+        "level": 3,
+        "name": "Tài sản thuế thu nhập hoãn lại"
+      },
+      {
+        "field": "bsA166",
+        "level": 3,
+        "name": "Thiết bị, vật tư, phụ tùng thay thế dài hạn"
+      },
+      {
+        "field": "bsA209",
+        "level": 3,
+        "name": "Lợi thế thương mại"
+      },
+      {
+        "field": "bsA53",
+        "level": 0,
+        "name": "TỔNG CỘNG NGUỒN VỐN"
+      },
+      {
+        "field": "bsA54",
+        "level": 1,
+        "name": "Nợ phải trả"
+      },
+      {
+        "field": "bsA55",
+        "level": 2,
+        "name": "Nợ ngắn hạn"
+      },
+      {
+        "field": "bsA56",
+        "level": 3,
+        "name": "Vay ngắn hạn"
+      },
+      {
+        "field": "bsA57",
+        "level": 3,
+        "name": "Phải trả người bán"
+      },
+      {
+        "field": "bsA58",
+        "level": 3,
+        "name": "Người mua trả tiền trước"
+      },
+      {
+        "field": "bsA59",
+        "level": 3,
+        "name": "Thuế và các khoản phải nộp Nhà nước"
+      },
+      {
+        "field": "bsA60",
+        "level": 3,
+        "name": "Phải trả người lao động"
+      },
+      {
+        "field": "bsA61",
+        "level": 3,
+        "name": "Chi phí phải trả"
+      },
+      {
+        "field": "bsA62",
+        "level": 3,
+        "name": "Phải trả nội bộ"
+      },
+      {
+        "field": "bsA63",
+        "level": 3,
+        "name": "Phải trả theo tiến độ kế hoạch hợp đồng xây dựng"
+      },
+      {
+        "field": "bsA64",
+        "level": 3,
+        "name": "Các khoản phải trả, phải nộp ngắn hạn khác"
+      },
+      {
+        "field": "bsA167",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện ngắn hạn"
+      },
+      {
+        "field": "bsA66",
+        "level": 3,
+        "name": "Quỹ khen thưởng, phúc lợi"
+      },
+      {
+        "field": "bsI197",
+        "level": 3,
+        "name": "Doanh thu hoa hồng chưa được hưởng"
+      },
+      {
+        "field": "bsA65",
+        "level": 3,
+        "name": "Dự phòng phải trả ngắn hạn"
+      },
+      {
+        "field": "bsA168",
+        "level": 3,
+        "name": "Quỹ bình ổn giá"
+      },
+      {
+        "field": "bsA169",
+        "level": 3,
+        "name": "Giao dịch mua bán lại trái phiếu chính phủ"
+      },
+      {
+        "field": "bsI147",
+        "level": 2,
+        "name": "Tiền gửi của khách hàng và các TCTD khác"
+      },
+      {
+        "field": "bsI149",
+        "level": 3,
+        "name": "Tiền gửi của khách hàng"
+      },
+      {
+        "field": "bsI148",
+        "level": 3,
+        "name": "Tiền gửi của các TCTD khác"
+      },
+      {
+        "field": "bsA67",
+        "level": 2,
+        "name": "Nợ dài hạn"
+      },
+      {
+        "field": "bsA71",
+        "level": 3,
+        "name": "Vay và nợ dài hạn"
+      },
+      {
+        "field": "bsA173",
+        "level": 3,
+        "name": "Trái phiếu chuyển đổi"
+      },
+      {
+        "field": "bsA174",
+        "level": 3,
+        "name": "Cổ phiếu ưu đãi"
+      },
+      {
+        "field": "bsI150",
+        "level": 3,
+        "name": "Ký quỹ, ký cược dài hạn"
+      },
+      {
+        "field": "bsA72",
+        "level": 3,
+        "name": "Thuế thu nhập hoãn lại phải trả"
+      },
+      {
+        "field": "bsiV4",
+        "level": 3,
+        "name": "Phải trả dài hạn người bán"
+      },
+      {
+        "field": "bsiV5",
+        "level": 3,
+        "name": "Người mua trả trước dài hạn"
+      },
+      {
+        "field": "bsiV6",
+        "level": 3,
+        "name": "Chi phí phải trả dài hạn"
+      },
+      {
+        "field": "bsiV7",
+        "level": 3,
+        "name": "Phải trả nội bộ về vốn kinh doanh"
+      },
+      {
+        "field": "bsiV8",
+        "level": 3,
+        "name": "Phải trả dài hạn nội bộ"
+      },
+      {
+        "field": "bsA70",
+        "level": 3,
+        "name": "Phải trả dài hạn khác"
+      },
+      {
+        "field": "bsiV9",
+        "level": 3,
+        "name": "Doanh thu chưa thực hiện dài hạn"
+      },
+      {
+        "field": "bsiV10",
+        "level": 3,
+        "name": "Quỹ phát triển khoa học và công nghệ"
+      },
+      {
+        "field": "bsA73",
+        "level": 3,
+        "name": "Dự phòng trợ cấp mất việc làm"
+      },
+      {
+        "field": "bsiV11",
+        "level": 3,
+        "name": "Dự phòng phải trả dài hạn"
+      },
+      {
+        "field": "bsI152",
+        "level": 3,
+        "name": "Dự phòng toán học"
+      },
+      {
+        "field": "bsI155",
+        "level": 3,
+        "name": "Dự phòng chia lãi"
+      },
+      {
+        "field": "bsI156",
+        "level": 3,
+        "name": "Dự phòng đảm bảo cân đối"
+      },
+      {
+        "field": "bsA78",
+        "level": 1,
+        "name": "Vốn chủ sở hữu"
+      },
+      {
+        "field": "bsA79",
+        "level": 2,
+        "name": "Vốn và các quỹ"
+      },
+      {
+        "field": "bsA80",
+        "level": 3,
+        "name": "Vốn góp"
+      },
+      {
+        "field": "bsA83",
+        "level": 3,
+        "name": "Vốn khác của chủ sở hữu"
+      },
+      {
+        "field": "bsA82",
+        "level": 3,
+        "name": "Cổ phiếu quỹ"
+      },
+      {
+        "field": "bsA81",
+        "level": 3,
+        "name": "Thặng dư vốn cổ phần"
+      },
+      {
+        "field": "bsA84",
+        "level": 3,
+        "name": "Chênh lệch đánh giá lại tài sản"
+      },
+      {
+        "field": "bsA85",
+        "level": 3,
+        "name": "Chênh lệch tỷ giá hối đoái"
+      },
+      {
+        "field": "bsA86",
+        "level": 3,
+        "name": "Quỹ đầu tư phát triển"
+      },
+      {
+        "field": "bsA87",
+        "level": 3,
+        "name": "Quỹ dự phòng tài chính"
+      },
+      {
+        "field": "bsA88",
+        "level": 3,
+        "name": "Quĩ dự phòng bảo hiểm bắt buộc"
+      },
+      {
+        "field": "bsA89",
+        "level": 3,
+        "name": "Quỹ khác thuộc vốn chủ sở hữu"
+      },
+      {
+        "field": "bsA90",
+        "level": 3,
+        "name": "Lợi nhuận sau thuế chưa phân phối"
+      },
+      {
+        "field": "bsA91",
+        "level": 3,
+        "name": "Quỹ hỗ trợ sắp xếp doanh nghiệp"
+      },
+      {
+        "field": "bsA210",
+        "level": 3,
+        "name": "Lợi ích cổ đông không kiểm soát"
+      },
+      {
+        "field": "bsA92",
+        "level": 2,
+        "name": "Nguồn kinh phí và quỹ khác"
+      },
+      {
+        "field": "bsA94",
+        "level": 3,
+        "name": "Vốn ngân sách nhà nước"
+      },
+      {
+        "field": "bsA211",
+        "level": 3,
+        "name": "Nguồn kinh phí đã hình thành TSCĐ"
+      },
+      {
+        "field": "bsiV12",
+        "level": 2,
+        "name": "Tài sản thuê ngoài"
+      },
+      {
+        "field": "bsiV13",
+        "level": 2,
+        "name": "Vật tư, hàng hóa nhận giữ hộ, nhận gia công"
+      },
+      {
+        "field": "bsiV14",
+        "level": 2,
+        "name": "Nợ khó đòi đã xử lý"
+      },
+      {
+        "field": "bsiV15",
+        "level": 2,
+        "name": "Hợp đồng bảo hiểm chưa phát sinh trách nhiệm"
+      },
+      {
+        "field": "bsiV16",
+        "level": 2,
+        "name": "Ngoại tệ các loại"
+      },
+      {
+        "field": "bsiV17",
+        "level": 3,
+        "name": "Đô la Mỹ (USD)"
+      },
+      {
+        "field": "bsiV18",
+        "level": 3,
+        "name": "Đồng Euro (EUR)"
+      },
+      {
+        "field": "bsiV19",
+        "level": 3,
+        "name": "Đồng Yên Nhật (JPY)"
+      },
+      {
+        "field": "bsiV20",
+        "level": 3,
+        "name": "Ngoại tệ khác"
+      }
+    ]
+  }
+}

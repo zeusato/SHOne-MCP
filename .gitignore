@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.vercel/
+.runtime/
+.env*
+!.env.example
