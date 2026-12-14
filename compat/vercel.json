@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/mcp",
+      "destination": "https://sh-one-mcp.vercel.app/api/mcp"
+    },
+    {
+      "source": "/api/health",
+      "destination": "https://sh-one-mcp.vercel.app/api/health"
+    }
+  ]
+}

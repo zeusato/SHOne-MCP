@@ -12,7 +12,13 @@ try{
  let ready=false;
  for(let i=0;i<60;i++){if(child.exitCode!==null)throw Error('Server exited: '+log);try{ready=(await fetch('http://127.0.0.1:'+port+'/api/health',{signal:AbortSignal.timeout(1000)})).ok;}catch{}if(ready)break;await new Promise(resolve=>setTimeout(resolve,500));}
  if(!ready)throw Error('Server did not start: '+log);
- const smoke=spawn(process.execPath,['scripts/official-smoke.mjs'],{cwd:root,env,stdio:'inherit',windowsHide:true});
- const exit=await new Promise(resolve=>smoke.once('exit',resolve));
- if(exit!==0)throw Error('HTTP smoke failed');
+ for (const endpoint of ['/api/mcp','/']) {
+   const url = new URL(endpoint, env.MCP_TEST_URL);
+   console.log('Testing', endpoint);
+   const smoke=spawn(process.execPath,['scripts/official-smoke.mjs'],{
+     cwd:root,env:{...env, MCP_TEST_URL:url.href},stdio:'inherit',windowsHide:true
+   });
+   const exit=await new Promise(resolve=>smoke.once('exit',resolve));
+   if(exit!==0)throw Error('HTTP smoke failed on '+endpoint);
+ }
 }finally{child.kill();await new Promise(resolve=>{if(child.exitCode!==null)resolve();else child.once('exit',resolve);});}
