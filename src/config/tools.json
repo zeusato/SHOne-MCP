@@ -185,13 +185,63 @@
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": true
+    },
+    {
+      "name": "get_index_foreign_overview",
+      "operations": [
+        "market.indexForeignOverview"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_index_foreign_chart",
+      "operations": [
+        "market.indexForeignChart"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_security_chart",
+      "operations": [
+        "market.securityChart"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_rotation_history",
+      "operations": [
+        "market.rotationHistory"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    {
+      "name": "get_index_constituents",
+      "operations": [
+        "market.basket"
+      ],
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
     }
   ],
   "compatibilityTools": [
     "get_stock_history"
   ],
-  "toolCount": 21,
-  "fialdaOperationCount": 54,
+  "toolCount": 26,
+  "fialdaOperationCount": 59,
   "shsmartOperationCount": 4,
   "extensions": {
     "shsmart": {

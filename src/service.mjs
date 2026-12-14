@@ -27,7 +27,7 @@ export async function executeOperations(calls,options={}){
   async function worker(){
     while(cursor<jobs.length){
       const slot=cursor++;const {operation,input,request,outputOffset}=jobs[slot];
-      const evidence={method:request.method,path:request.path,query:request.query,body:request.body??null,fetchedAt:null,sourceTimestamp:null,period:null,units:{},defaultUnit:'upstream_unverified',transformations:[],fieldNotes:{},sourceEvidence:'SHONE33ae02d request baseline; Node shape observations 2026-10-09; units not live-certified'};
+      const evidence={method:request.method,path:request.path,query:request.query,body:request.body??null,fetchedAt:null,sourceTimestamp:null,period:null,units:{},defaultUnit:'upstream_unverified',transformations:[],fieldNotes:{},sourceEvidence:new URL(request.url).origin+' / SHOne 72e3192, public REST; units not independently certified'};
       try{
         signal.throwIfAborted();
         const r=await fetchFialda(request,{...options,signal});

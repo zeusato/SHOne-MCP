@@ -1,0 +1,895 @@
+[
+  {
+    "id": "VECTOR-001",
+    "operation": "market.breadth",
+    "input": {
+      "indexCode": "VNINDEX"
+    },
+    "sourceVariant": 0
+  },
+  {
+    "id": "VECTOR-002",
+    "operation": "market.cashFlow",
+    "input": {
+      "indexCode": "VNINDEX"
+    },
+    "sourceVariant": 1
+  },
+  {
+    "id": "VECTOR-003",
+    "operation": "market.influence",
+    "input": {
+      "indexCode": "VNINDEX"
+    },
+    "sourceVariant": 2
+  },
+  {
+    "id": "VECTOR-004",
+    "operation": "market.sectors",
+    "input": {},
+    "sourceVariant": 3
+  },
+  {
+    "id": "VECTOR-005",
+    "operation": "market.news",
+    "input": {
+      "symbol": "FPT",
+      "page": 1,
+      "pageSize": 10
+    },
+    "sourceVariant": 4
+  },
+  {
+    "id": "VECTOR-006",
+    "operation": "market.news",
+    "input": {
+      "page": 1,
+      "pageSize": 10
+    },
+    "sourceVariant": 5
+  },
+  {
+    "id": "VECTOR-007",
+    "operation": "market.newsDetail",
+    "input": {
+      "id": "123456"
+    },
+    "sourceVariant": 6
+  },
+  {
+    "id": "VECTOR-008",
+    "operation": "market.events",
+    "input": {
+      "symbol": "FPT",
+      "page": 1,
+      "pageSize": 20,
+      "conditionCol": "exrightDate",
+      "fromDate": "2026-09-01",
+      "toDate": "2026-10-09"
+    },
+    "sourceVariant": 7
+  },
+  {
+    "id": "VECTOR-009",
+    "operation": "market.eventDetail",
+    "input": {
+      "id": "123456"
+    },
+    "sourceVariant": 8
+  },
+  {
+    "id": "VECTOR-010",
+    "operation": "market.derivativeChart",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1D",
+      "date": "2026-10-08",
+      "underlying": "VN30"
+    },
+    "sourceVariant": 9
+  },
+  {
+    "id": "VECTOR-011",
+    "operation": "market.intradayMatches",
+    "input": {
+      "symbol": "VN30F1M",
+      "date": "2026-10-08",
+      "offset": 0
+    },
+    "sourceVariant": 10
+  },
+  {
+    "id": "VECTOR-012",
+    "operation": "market.derivativeTrades",
+    "input": {
+      "symbol": "VN30F1M",
+      "date": "2026-10-08",
+      "offset": 0
+    },
+    "sourceVariant": 11
+  },
+  {
+    "id": "VECTOR-013",
+    "operation": "market.activeTrading",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1D",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 12
+  },
+  {
+    "id": "VECTOR-014",
+    "operation": "market.derivativeActiveTrading",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1D",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 13
+  },
+  {
+    "id": "VECTOR-015",
+    "operation": "market.foreignChart",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1D"
+    },
+    "sourceVariant": 14
+  },
+  {
+    "id": "VECTOR-016",
+    "operation": "market.foreignOverview",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1D"
+    },
+    "sourceVariant": 15
+  },
+  {
+    "id": "VECTOR-017",
+    "operation": "market.maData",
+    "input": {
+      "symbol": "VN30F1M"
+    },
+    "sourceVariant": 16
+  },
+  {
+    "id": "VECTOR-018",
+    "operation": "market.derivativeTechnical",
+    "input": {
+      "symbol": "VN30F1M"
+    },
+    "sourceVariant": 17
+  },
+  {
+    "id": "VECTOR-019",
+    "operation": "market.liquidity",
+    "input": {
+      "indexCode": "VNINDEX"
+    },
+    "sourceVariant": 18
+  },
+  {
+    "id": "VECTOR-020",
+    "operation": "market.liquidityDaily",
+    "input": {
+      "indexCode": "VNINDEX"
+    },
+    "sourceVariant": 19
+  },
+  {
+    "id": "VECTOR-021",
+    "operation": "market.liquidityHistory",
+    "input": {
+      "indexCode": "VNINDEX",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 20
+  },
+  {
+    "id": "VECTOR-022",
+    "operation": "market.tradingSpeed",
+    "input": {
+      "indexCode": "VNINDEX",
+      "period": "1d"
+    },
+    "sourceVariant": 21
+  },
+  {
+    "id": "VECTOR-023",
+    "operation": "market.heatmap",
+    "input": {
+      "market": "All",
+      "metric": "MarketCap"
+    },
+    "sourceVariant": 22
+  },
+  {
+    "id": "VECTOR-024",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "volMutation",
+      "sortByVol": "Percent20D",
+      "mutation": "120",
+      "sortBy": "Vol"
+    },
+    "sourceVariant": 23
+  },
+  {
+    "id": "VECTOR-025",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "changePercent",
+      "changeSort": "ChangePercent1W"
+    },
+    "sourceVariant": 24
+  },
+  {
+    "id": "VECTOR-026",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "rsLine",
+      "isStrong": true
+    },
+    "sourceVariant": 25
+  },
+  {
+    "id": "VECTOR-027",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "cashDividend"
+    },
+    "sourceVariant": 26
+  },
+  {
+    "id": "VECTOR-028",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "symbolInterested",
+      "interestSort": "1W"
+    },
+    "sourceVariant": 27
+  },
+  {
+    "id": "VECTOR-029",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "foreignTrading",
+      "foreignSort": "NetBuying_Value_1D"
+    },
+    "sourceVariant": 28
+  },
+  {
+    "id": "VECTOR-030",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "breakout",
+      "isOverTop": true,
+      "numberOfSessions": "10"
+    },
+    "sourceVariant": 29
+  },
+  {
+    "id": "VECTOR-031",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "ma",
+      "isOver": true,
+      "numberOfSessions": "10"
+    },
+    "sourceVariant": 30
+  },
+  {
+    "id": "VECTOR-032",
+    "operation": "market.topStocks",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ],
+      "preset": "growth",
+      "growthMetric": "NetSale_Growth",
+      "growthTime": "TTM"
+    },
+    "sourceVariant": 31
+  },
+  {
+    "id": "VECTOR-033",
+    "operation": "market.foreignTop",
+    "input": {
+      "sort": "NetBuying_Value_1D"
+    },
+    "sourceVariant": 32
+  },
+  {
+    "id": "VECTOR-034",
+    "operation": "market.indexChart",
+    "input": {
+      "indexCode": "VNINDEX",
+      "period": "1D"
+    },
+    "sourceVariant": 33
+  },
+  {
+    "id": "VECTOR-035",
+    "operation": "market.world",
+    "input": {
+      "category": "indices"
+    },
+    "sourceVariant": 34
+  },
+  {
+    "id": "VECTOR-036",
+    "operation": "market.world",
+    "input": {
+      "category": "futures"
+    },
+    "sourceVariant": 35
+  },
+  {
+    "id": "VECTOR-037",
+    "operation": "market.world",
+    "input": {
+      "category": "commodities"
+    },
+    "sourceVariant": 36
+  },
+  {
+    "id": "VECTOR-038",
+    "operation": "market.world",
+    "input": {
+      "category": "crypto"
+    },
+    "sourceVariant": 37
+  },
+  {
+    "id": "VECTOR-039",
+    "operation": "market.world",
+    "input": {
+      "category": "forex"
+    },
+    "sourceVariant": 38
+  },
+  {
+    "id": "VECTOR-040",
+    "operation": "market.worldChart",
+    "input": {
+      "symbolId": "8830",
+      "period": "1M"
+    },
+    "sourceVariant": 39
+  },
+  {
+    "id": "VECTOR-041",
+    "operation": "macro.series",
+    "input": {
+      "metric": "gdp"
+    },
+    "sourceVariant": 40
+  },
+  {
+    "id": "VECTOR-042",
+    "operation": "macro.series",
+    "input": {
+      "metric": "cpi"
+    },
+    "sourceVariant": 41
+  },
+  {
+    "id": "VECTOR-043",
+    "operation": "macro.series",
+    "input": {
+      "metric": "trade"
+    },
+    "sourceVariant": 42
+  },
+  {
+    "id": "VECTOR-044",
+    "operation": "macro.series",
+    "input": {
+      "metric": "credit"
+    },
+    "sourceVariant": 43
+  },
+  {
+    "id": "VECTOR-045",
+    "operation": "macro.series",
+    "input": {
+      "metric": "industrial"
+    },
+    "sourceVariant": 44
+  },
+  {
+    "id": "VECTOR-046",
+    "operation": "macro.series",
+    "input": {
+      "metric": "fdi"
+    },
+    "sourceVariant": 45
+  },
+  {
+    "id": "VECTOR-047",
+    "operation": "macro.series",
+    "input": {
+      "metric": "retail"
+    },
+    "sourceVariant": 46
+  },
+  {
+    "id": "VECTOR-048",
+    "operation": "macro.series",
+    "input": {
+      "metric": "pmi"
+    },
+    "sourceVariant": 47
+  },
+  {
+    "id": "VECTOR-049",
+    "operation": "stock.profile",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 48
+  },
+  {
+    "id": "VECTOR-050",
+    "operation": "stock.financialSnapshot",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 49
+  },
+  {
+    "id": "VECTOR-051",
+    "operation": "stock.chart",
+    "input": {
+      "symbol": "FPT",
+      "period": "1D"
+    },
+    "sourceVariant": 50
+  },
+  {
+    "id": "VECTOR-052",
+    "operation": "stock.tradingFlow",
+    "input": {
+      "symbol": "FPT",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 51
+  },
+  {
+    "id": "VECTOR-053",
+    "operation": "stock.liquidity",
+    "input": {
+      "symbol": "FPT",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 52
+  },
+  {
+    "id": "VECTOR-054",
+    "operation": "stock.liquidityHistory",
+    "input": {
+      "symbol": "FPT",
+      "date": "2026-10-08"
+    },
+    "sourceVariant": 53
+  },
+  {
+    "id": "VECTOR-055",
+    "operation": "stock.foreignFlow",
+    "input": {
+      "symbol": "FPT",
+      "period": "1D"
+    },
+    "sourceVariant": 54
+  },
+  {
+    "id": "VECTOR-056",
+    "operation": "stock.proprietaryFlow",
+    "input": {
+      "symbol": "FPT",
+      "period": "1W"
+    },
+    "sourceVariant": 55
+  },
+  {
+    "id": "VECTOR-057",
+    "operation": "stock.history",
+    "input": {
+      "symbol": "FPT",
+      "fromDate": "2025-10-09",
+      "toDate": "2026-10-09",
+      "pageSize": 400
+    },
+    "sourceVariant": 56
+  },
+  {
+    "id": "VECTOR-058",
+    "operation": "stock.financialHighlights",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 57
+  },
+  {
+    "id": "VECTOR-059",
+    "operation": "stock.growth",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 58
+  },
+  {
+    "id": "VECTOR-060",
+    "operation": "stock.technical",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 59
+  },
+  {
+    "id": "VECTOR-061",
+    "operation": "stock.pivots",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 60
+  },
+  {
+    "id": "VECTOR-062",
+    "operation": "stock.holders",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 61
+  },
+  {
+    "id": "VECTOR-063",
+    "operation": "stock.holderDeals",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 62
+  },
+  {
+    "id": "VECTOR-064",
+    "operation": "stock.events",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 63
+  },
+  {
+    "id": "VECTOR-065",
+    "operation": "stock.dividends",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 64
+  },
+  {
+    "id": "VECTOR-066",
+    "operation": "stock.leadership",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 65
+  },
+  {
+    "id": "VECTOR-067",
+    "operation": "stock.subCompanies",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 66
+  },
+  {
+    "id": "VECTOR-068",
+    "operation": "stock.ownership",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 67
+  },
+  {
+    "id": "VECTOR-069",
+    "operation": "stock.charterCapitals",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 68
+  },
+  {
+    "id": "VECTOR-070",
+    "operation": "stock.analysisSummary",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 69
+  },
+  {
+    "id": "VECTOR-071",
+    "operation": "stock.alerts",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 70
+  },
+  {
+    "id": "VECTOR-072",
+    "operation": "stock.ma",
+    "input": {
+      "symbol": "FPT"
+    },
+    "sourceVariant": 71
+  },
+  {
+    "id": "VECTOR-073",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "FPT",
+      "type": "IncomeStatement",
+      "compType": "General",
+      "time": "quarter"
+    },
+    "sourceVariant": 72
+  },
+  {
+    "id": "VECTOR-074",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "FPT",
+      "type": "IncomeStatement",
+      "compType": "General",
+      "time": "year"
+    },
+    "sourceVariant": 73
+  },
+  {
+    "id": "VECTOR-075",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "VCB",
+      "type": "IncomeStatement",
+      "compType": "Bank",
+      "time": "quarter"
+    },
+    "sourceVariant": 74
+  },
+  {
+    "id": "VECTOR-076",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "VCB",
+      "type": "IncomeStatement",
+      "compType": "Bank",
+      "time": "year"
+    },
+    "sourceVariant": 75
+  },
+  {
+    "id": "VECTOR-077",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "SSI",
+      "type": "IncomeStatement",
+      "compType": "Security",
+      "time": "quarter"
+    },
+    "sourceVariant": 76
+  },
+  {
+    "id": "VECTOR-078",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "SSI",
+      "type": "IncomeStatement",
+      "compType": "Security",
+      "time": "year"
+    },
+    "sourceVariant": 77
+  },
+  {
+    "id": "VECTOR-079",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "BVH",
+      "type": "IncomeStatement",
+      "compType": "Insurance",
+      "time": "quarter"
+    },
+    "sourceVariant": 78
+  },
+  {
+    "id": "VECTOR-080",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "BVH",
+      "type": "IncomeStatement",
+      "compType": "Insurance",
+      "time": "year"
+    },
+    "sourceVariant": 79
+  },
+  {
+    "id": "VECTOR-081",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "FPT",
+      "type": "BalanceSheet",
+      "compType": "General",
+      "time": "quarter"
+    },
+    "sourceVariant": 80
+  },
+  {
+    "id": "VECTOR-082",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "FPT",
+      "type": "BalanceSheet",
+      "compType": "General",
+      "time": "year"
+    },
+    "sourceVariant": 81
+  },
+  {
+    "id": "VECTOR-083",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "VCB",
+      "type": "BalanceSheet",
+      "compType": "Bank",
+      "time": "quarter"
+    },
+    "sourceVariant": 82
+  },
+  {
+    "id": "VECTOR-084",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "VCB",
+      "type": "BalanceSheet",
+      "compType": "Bank",
+      "time": "year"
+    },
+    "sourceVariant": 83
+  },
+  {
+    "id": "VECTOR-085",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "SSI",
+      "type": "BalanceSheet",
+      "compType": "Security",
+      "time": "quarter"
+    },
+    "sourceVariant": 84
+  },
+  {
+    "id": "VECTOR-086",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "SSI",
+      "type": "BalanceSheet",
+      "compType": "Security",
+      "time": "year"
+    },
+    "sourceVariant": 85
+  },
+  {
+    "id": "VECTOR-087",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "BVH",
+      "type": "BalanceSheet",
+      "compType": "Insurance",
+      "time": "quarter"
+    },
+    "sourceVariant": 86
+  },
+  {
+    "id": "VECTOR-088",
+    "operation": "stock.financialStatements",
+    "input": {
+      "symbol": "BVH",
+      "type": "BalanceSheet",
+      "compType": "Insurance",
+      "time": "year"
+    },
+    "sourceVariant": 87
+  },
+  {
+    "id": "VECTOR-089",
+    "operation": "market.kqkdOverview",
+    "input": {
+      "exchanges": [
+        "HSX",
+        "HNX",
+        "UPCOM"
+      ]
+    },
+    "sourceVariant": 88
+  },
+  {
+    "id": "VECTOR-090",
+    "operation": "market.indexForeignOverview",
+    "input": {
+      "indexCode": "VNINDEX",
+      "period": "1D"
+    }
+  },
+  {
+    "id": "VECTOR-091",
+    "operation": "market.indexForeignChart",
+    "input": {
+      "indexCode": "VNINDEX",
+      "period": "1W"
+    }
+  },
+  {
+    "id": "VECTOR-092",
+    "operation": "market.securityChart",
+    "input": {
+      "symbol": "SHS",
+      "period": "1M"
+    }
+  },
+  {
+    "id": "VECTOR-093",
+    "operation": "market.rotationHistory",
+    "input": {
+      "symbol": "9000"
+    }
+  },
+  {
+    "id": "VECTOR-094",
+    "operation": "market.basket",
+    "input": {
+      "basket": "VN30"
+    }
+  }
+]

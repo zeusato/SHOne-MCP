@@ -27,6 +27,11 @@ const tradeTable=obj({fields:z.array(z.string()).min(1),data:z.array(z.array(z.u
   .refine(v=>['TradingTime','LastPrice','LastVol','Side'].every(k=>v.fields.includes(k))&&v.data.every(r=>r.length===v.fields.length));
 const meaningful=keys=>obj({}).refine(v=>keys.some(k=>Object.hasOwn(v,k)));
 export const rawSchemas={
+  'market.indexForeignOverview':obj({totalForeignerBuyVol:num,totalForeignerSellVol:num,totalForeignerBuyValue:num,totalForeignerSellValue:num,totalVolume:num,totalValue:num}),
+  'market.indexForeignChart':flow,
+  'market.securityChart':list(chart),
+  'market.rotationHistory':list(row({tradingTime:time,close:num})),
+  'market.basket':z.array(z.string().regex(/^[A-Z0-9]{3}$/)).length(30).refine(rows=>new Set(rows).size===rows.length),
   'market.breadth':list(row({tradingTime:time,up:num,down:num,ref:num})),
   'market.cashFlow':obj({up:num,down:num,ref:num,...optionalNumbers('up_Vol down_Vol ref_Vol buy buy_Vol sell sell_Vol bs bS_Vol'),creationTime:str.optional()}),
   'market.influence':obj({top10PositiveStocks:z.array(row({symbol:z.string(),affectValue:num,affectPercent:num.optional()})),top10NegativeStocks:z.array(row({symbol:z.string(),affectValue:num,affectPercent:num.optional()})),...optionalNumbers('increase increasePercent decrease decreasePercent overallChange overallChangePercent')}),

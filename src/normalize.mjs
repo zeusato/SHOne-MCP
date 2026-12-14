@@ -19,6 +19,28 @@ export function normalize(operation,value,input,key){
   const state={truncated:false};let data=sanitize(ordered,state);const warnings=[];const units={};const transformations=[];const fieldNotes={};
   let rawCount=count(value),totalCount=typeof value?.totalCount==='number'?value.totalCount:null;
   let period=null;
+  if(operation==='market.indexForeignOverview'){
+    for(const k of ['Vol','Value']){
+      const buy=data['totalForeignerBuy'+k],sell=data['totalForeignerSell'+k];
+      data['net'+k]=buy==null||sell==null?null:buy-sell;
+    }
+    transformations.push('netVol and netValue = totalForeignerBuy minus totalForeignerSell when both are known');
+  }
+  if(operation==='market.rotationHistory'){
+    data=(Array.isArray(data)?data:data.items).map(r=>({time:r.tradingTime,close:r.close})).sort((a,b)=>a.time.localeCompare(b.time));
+    if(new Set(data.map(r=>r.time.slice(0,10))).size!==data.length)throw new DataError('UPSTREAM_DUPLICATE_PERIOD');
+    units.close='index points';warnings.push('PAGE_ONE_ONLY','NOT_RRG_COORDINATES');
+    period={first:data[0]?.time??null,last:data.at(-1)?.time??null};
+    transformations.push('tradingTime -> time, unscaled close, ascending');
+  }
+  if(operation==='market.heatmap'&&['TotalDealValue','TotalDealVol'].includes(input.metric)){
+    units['item2[].value']=input.metric==='TotalDealVol'?'shares':'VND';
+    if(!Object.values(data).some(group=>group.item2.some(row=>row.value>0)))warnings.push('NO_POSITIVE_TRADES_VERIFY_SESSION');
+  }
+  if(operation==='market.breadth'){
+    units.up=units.down=units.ref='securities';
+    fieldNotes.tradingTime='UTC point timestamp. Display in Asia/Ho_Chi_Minh. Use all three counts from the same latest minute, not a sum or exchange tick.';
+  }
   if(operation==='stock.profile'){
     const r=data;
     data={...r,companyName:r.companyName??r.organName??r.name??null,exchange:r.exchange??r.exchangeCode??r.initialExchange??null,about:r.aboutCompany??r.about??r.description??null,foundingDate:r.foundingDate??null,listedDate:r.listedDate??null};

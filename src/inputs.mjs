@@ -35,7 +35,13 @@ const topVariants = [
   object({...topBase,preset:z.literal('growth'),growthMetric:z.enum(['NetSale_Growth','Profit_Growth','Eps_Growth','MG_EBIT_Growth','ME_ROE_Growth','ME_ROA_Growth']).default('NetSale_Growth'),growthTime:z.enum(['TTM','MRQ']).default('TTM')})
 ];
 const derivative={symbol:alias,period:z.enum(['1D','1W','1M','3M','6M','1Y']).default('1D'),date:day};
+const marketIndex={indexCode:z.enum(['VNINDEX','HNXINDEX','UPCOMINDEX','VN30']),period:derivative.period};
 export const inputSchemas = {
+  'market.indexForeignOverview':object({...marketIndex}),
+  'market.indexForeignChart':object({...marketIndex}),
+  'market.securityChart':object({symbol,period:z.enum(['1D','1W','1M','1Y','MAX']).default('1D')}),
+  'market.rotationHistory':object({symbol:z.enum(['VNINDEX','0001','1000','2000','3000','4000','5000','6000','7000','8000','9000'])}),
+  'market.basket':object({basket:z.literal('VN30')}),
   'market.breadth':object(idx),'market.cashFlow':object(idx),'market.influence':object(idx),
   'market.sectors':object({level:z.enum(['1','2']).optional()}),
   'market.news':object({symbol:symbol.optional(),page,pageSize:z.number().int().min(1).max(30).default(12)}),
