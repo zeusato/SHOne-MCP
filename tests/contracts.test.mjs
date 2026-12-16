@@ -15,17 +15,17 @@ const routes=JSON.parse(fs.readFileSync(new URL('../src/config/routes.json',impo
 for(const operation of Object.keys(inputSchemas)){
  test('REQ-'+operation,()=>{
   const cases=vectors.filter(v=>v.operation===operation);assert.ok(cases.length);
-  for(const v of cases){const plan=buildRequests(operation,v.input);for(const r of plan.requests){assert.equal(new URL(r.url).origin,dashboard.includes(r.path)?'https://api1f.fialda.vn':'https://v2papi.fialda.com');assert.ok(routes[r.method].includes(r.path));}assert.throws(()=>buildRequests(operation,{...v.input,arbitraryUrl:'https://evil.invalid'}));}
+  for(const v of cases){const plan=buildRequests(operation,v.input);for(const r of plan.requests){assert.ok(dashboard.includes(r.path));assert.equal(new URL(r.url).origin,'https://api1f.fialda.vn');assert.ok(routes[r.method].includes(r.path));}assert.throws(()=>buildRequests(operation,{...v.input,arbitraryUrl:'https://evil.invalid'}));}
  });
  test('RAW-'+operation,()=>{
   const v=vectors.find(v=>v.operation===operation);const raw=sampleFor(operation,v.input);assert.doesNotThrow(()=>validateRaw(operation,raw,v.input));
   assert.throws(()=>validateRaw(operation,{unexpected:'shape'},v.input));assert.throws(()=>validateRaw(operation,'not data',v.input));
  });
 }
-test('COVERAGE-59-65 all request branches cover baseline exactly',()=>{
+test('COVERAGE-59-64 all request branches cover the runtime allowlist',()=>{
  const actual=new Set(vectors.flatMap(v=>buildRequests(v.operation,v.input).requests.map(r=>r.method+' '+r.path)));
  assert.deepEqual([...actual].sort(),Object.entries(routes).flatMap(([m,paths])=>paths.map(p=>m+' '+p)).sort());
- assert.equal(vectors.length,94);
+ assert.equal(actual.size,64);assert.equal(vectors.length,96);
 });
 test('STRICT invalid enum/date/unknown keys never silently default',()=>{
  for(const [op,input] of [['macro.series',{metric:'bad'}],['market.indexChart',{indexCode:'bad',period:'1D'}],['stock.history',{symbol:'FPT',fromDate:'2026-02-30',toDate:'2026-03-01'}],['stock.financialStatements',{symbol:'FPT',type:'BalanceSheet',compType:'unknown',time:'quarter'}],['market.topStocks',{preset:'growth',growthMetric:'bad'}]])assert.throws(()=>parseInput(op,input));

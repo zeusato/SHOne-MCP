@@ -56,6 +56,7 @@ samples['market.rotationHistory']=history;
 samples['market.basket']=Array.from({length:30},(_,i)=>'T'+String(i).padStart(2,'0'));
 export function sampleFor(operation,input={},key){
  let value=structuredClone(samples[operation+(key==='underlying'?':underlying':'')]);
+ if(operation==='market.foreignOverview')value=(input.period??'1D')==='1D'?structuredClone(flow):{totalForeignerBuyVol:null,totalForeignerSellVol:5,totalForeignerBuyValue:9,totalForeignerSellValue:1};
  if(operation==='stock.financialStatements')value[0].quarter=input.time==='year'?5:2;
  if(['stock.technical','market.derivativeTechnical','stock.financialSnapshot'].includes(operation)){const first=Object.values(value)[0];value={[input.symbol??Object.keys(value)[0]]:first};}
  return value;

@@ -26,6 +26,9 @@ const symbolTechnical=z.record(z.string(),technical).refine(v=>Object.keys(v).le
 const tradeTable=obj({fields:z.array(z.string()).min(1),data:z.array(z.array(z.union([z.string(),z.number(),z.null()])))})
   .refine(v=>['TradingTime','LastPrice','LastVol','Side'].every(k=>v.fields.includes(k))&&v.data.every(r=>r.length===v.fields.length));
 const meaningful=keys=>obj({}).refine(v=>keys.some(k=>Object.hasOwn(v,k)));
+const grossFlow=obj({totalForeignerBuyVol:num,totalForeignerSellVol:num,totalForeignerBuyValue:num,totalForeignerSellValue:num,totalVolume:num.optional(),totalValue:num.optional()});
+const interested=z.array(z.string().regex(/^[A-Z0-9]{2,12}$/));
+const ranked=list(row({symbol:z.string(),...optionalNumbers('percent5D percent10D percent20D percent50D eps_TTM pe rS52W growth_MRQ growth_TTM')}));
 export const rawSchemas={
   'market.indexForeignOverview':obj({totalForeignerBuyVol:num,totalForeignerSellVol:num,totalForeignerBuyValue:num,totalForeignerSellValue:num,totalVolume:num,totalValue:num}),
   'market.indexForeignChart':flow,
@@ -42,12 +45,12 @@ export const rawSchemas={
   'market.intradayMatches':tradeTable,'market.derivativeTrades':tradeTable,
   'market.activeTrading':list(active),'market.derivativeActiveTrading':list(active),
   'market.foreignChart':flow,
-  'market.foreignOverview':meaningful(['totalForeignerBuyVol','totalForeignerSellVol','totalForeignerBuyValue','totalForeignerSellValue']),
+  'market.foreignOverview':z.union([grossFlow,flow]),
   'market.maData':ma,'market.derivativeTechnical':symbolTechnical,
   'market.liquidity':list(candle),'market.liquidityHistory':list(candle),'market.liquidityDaily':z.union([list(history),list(candle)]),
   'market.tradingSpeed':list(row({tradingTime:time,tradingSpeed:num,tradingSpeedAvg:num.optional()})),
   'market.heatmap':z.record(z.string(),obj({item1:num,item2:z.array(row({text:z.string(),value:num}))})).refine(v=>Object.keys(v).length>0),
-  'market.topStocks':list(row({symbol:z.string(),...optionalNumbers('percent5D percent10D percent20D percent50D eps_TTM pe rS52W growth_MRQ growth_TTM')})),
+  'market.topStocks':z.union([ranked,interested]),
   'market.foreignTop':list(row({symbol:z.string(),...optionalNumbers('value_1D value_1W value_1M value_3M value_6M value_YTD value_1Y')})),
   'market.indexChart':list(chart),'market.worldChart':list(chart),
   'market.world':z.record(z.string(),row({symbol:z.string(),name:z.string(),...optionalNumbers('lastPrice prevClosePrice priceChange priceChangePercent openPrice highPrice lowPrice closePrice totalVolume'),tradingTime:str.optional()})).refine(v=>Object.keys(v).length>0),
@@ -56,7 +59,7 @@ export const rawSchemas={
   'stock.financialSnapshot':z.record(z.string(),meaningful(['symbol','year','quarter','price','eps_TTM','creationTime','fsCreationTime','marketcap'])).refine(v=>Object.keys(v).length>0),
   'stock.chart':list(chart),'stock.tradingFlow':list(active),'stock.liquidity':list(candle),'stock.liquidityHistory':list(candle),'stock.foreignFlow':flow,
   'stock.proprietaryFlow':obj({summary:obj(optionalNumbers('khopLenh_Rong_Value khopLenh_Rong_Vol thoaThuan_Rong_Value thoaThuan_Rong_Vol')),chartData:z.array(row({tradingTime:time,...optionalNumbers('value vol')}))}),
-  'stock.history':list(history),'stock.financialHighlights':list(periodRow),
+  'stock.history':list(history),'stock.financialHighlights':list(row({year,quarter:z.number().int().min(0).max(5)})),
   'stock.growth':obj({revenues:z.array(row({year,quarter,value:num,percent:num})),profits:z.array(row({year,quarter,value:num,percent:num})),epSs:z.array(row({year,quarter,value:num,percent:num}))}),
   'stock.technical':symbolTechnical,
   'stock.pivots':z.record(z.string(),z.record(z.string(),obj({p:num,...optionalNumbers('s1 s2 s3 s4 r1 r2 r3 r4')}))).refine(v=>Object.keys(v).some(k=>['1d','1w'].includes(k))),
@@ -75,7 +78,10 @@ export const rawSchemas={
 
 export function validateRaw(operation,raw,input,key){
   if(raw===null && ['market.newsDetail','market.eventDetail'].includes(operation))return null;
-  const schema=rawSchemas[operation+(key==='underlying'?':underlying':'')];
+  if(raw===null && ['market.intradayMatches','market.derivativeTrades'].includes(operation))throw new DataError('UPSTREAM_NO_DATA');
+  let schema=rawSchemas[operation+(key==='underlying'?':underlying':'')];
+  if(operation==='market.topStocks' && input.preset!=='symbolInterested')schema=ranked;
+  if(operation==='market.foreignOverview')schema=(input.period??'1D')==='1D'?flow:grossFlow;
   if(!schema)throw new DataError('UPSTREAM_SCHEMA_CHANGED');
   const result=schema.safeParse(raw);if(!result.success)throw new DataError('UPSTREAM_SCHEMA_CHANGED');
   const value=result.data;

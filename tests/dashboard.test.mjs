@@ -13,7 +13,7 @@ test('DASH-01 exact origins and new heatmap metrics', () => {
     assert.equal(new URL(r.url).hostname,'api1f.fialda.vn');
     assert.throws(()=>assertRequest({...r,url:r.url.replace('api1f.fialda.vn','v2papi.fialda.com')}));
   }
-  assert.match(buildRequests('market.foreignOverview',{symbol:'VN30F1M'}).requests[0].url,/v2papi/);
+  assert.match(buildRequests('market.foreignOverview',{symbol:'VN30F1M'}).requests[0].url,/api1f/);
 });
 test('DASH-02 dashboard tools enforce input, provider and null operands',async()=>{
   const calls=vectors.slice(-5).map(({operation,input})=>({operation,input}));

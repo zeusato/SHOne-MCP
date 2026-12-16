@@ -1,4 +1,5 @@
 // Selected Fialda request builders from SHONE 33ae02d. See SOURCE-MAP.
+import {todayVN} from './inputs.mjs';
 import {fialdaIndexCode,symbol,newsId,eventId,newsPage,newsPageSize,eventPage,eventPageSize,eventType,eventConditionCol,eventDateTime,derivativeDisplaySymbol,derivativeUnderlying,derivativeOffset,period,topExchanges,kqkdExchanges,heatmapMarket,heatmapMetric,allowed,worldIds,worldSymbolId,isDerivativeCode,isoDate,stockMinuteRange,fialdaLiquidityRange,derivativeHistoryRange,derivativeActiveRange,derivativeForeignPeriod,fialdaDerivativeChart,TRADING_SPEED_PERIODS,FOREIGN_SORT_RE,TOP_PRESETS,TOP_CHANGE_SORTS,TOP_INTEREST_SORTS,TOP_SESSIONS,TOP_GROWTH_METRICS,TOP_GROWTH_TIMES,TOP_MUTATION_PERIODS,TOP_MUTATION_LEVELS,TOP_MUTATION_SORTS,PROPRIETARY_PERIODS} from './request-helpers.mjs';
 export const builders={
   'market.indexForeignOverview':input => ({method:'GET',path:'/Home/GetForeignerTradingMarketOverview',query:{indexCode:fialdaIndexCode(input),chartPedirod:derivativeForeignPeriod(input)}}),
@@ -34,7 +35,9 @@ export const builders={
 "market.activeTrading": input => ({ method: 'GET', path: '/StockInfo/GetTradingChartData', query: { symbol: derivativeDisplaySymbol(input), ...derivativeActiveRange(input) } }),
 "market.derivativeActiveTrading": input => ({ method: 'GET', path: '/StockInfo/GetTradingChartData', query: { symbol: derivativeDisplaySymbol(input), ...derivativeActiveRange(input) } }),
 "market.foreignChart": input => ({ method: 'GET', path: '/Home/GetForeignerTradingChart', query: { indexCode: derivativeDisplaySymbol(input), chartPedirod: derivativeForeignPeriod(input) } }),
-"market.foreignOverview": input => ({ method: 'GET', path: '/Home/GetForeignerTradingMarketOverviewV2', query: { indexCode: derivativeDisplaySymbol(input), chartPedirod: derivativeForeignPeriod(input) } }),
+"market.foreignOverview": input => input.period==='1D'
+  ? {...builders['market.foreignChart'](input),key:'netChart'}
+  : {method:'GET',path:'/Home/GetForeignerTradingMarketOverview',query:{indexCode:derivativeDisplaySymbol(input),chartPedirod:derivativeForeignPeriod(input)}},
 "market.maData": input => ({ method: 'GET', path: '/StockInfo/GetMaData', query: { symbol: derivativeDisplaySymbol(input) } }),
 "market.derivativeTechnical": input => ({ method: 'POST', path: '/TechnicalAnalysis/GetStockTARatings', body: [{ text: derivativeDisplaySymbol(input), dateTime: null }] }),
 "market.liquidity": input => ({ method: 'GET', path: '/Derivative/GetChartData', query: { symbol: fialdaIndexCode(input), interval: '1m', ...fialdaLiquidityRange(input) } }),
@@ -109,7 +112,7 @@ export const builders={
 "stock.liquidity": input => ({ method: 'GET', path: '/Derivative/GetChartData', query: { symbol: symbol(input), interval: '1m', fromDate: stockMinuteRange(input).fromTime, toDate: stockMinuteRange(input).toTime } }),
 "stock.liquidityHistory": input => ({ method: 'GET', path: '/Derivative/GetChartData', query: { symbol: symbol(input), interval: '1m', fromDate: stockMinuteRange(input).fromTime, toDate: stockMinuteRange(input).toTime } }),
 "stock.foreignFlow": input => ({ method: 'GET', path: '/Home/GetForeignerTradingChart', query: { indexCode: symbol(input), chartPedirod: String(input && input.period || '1D').trim().toUpperCase() === '1D' ? 'oneDay' : period(input, '1M') } }),
-"stock.proprietaryFlow": input => ({ method: 'GET', path: '/Market/GetTuDoanhByPeriodV2', query: { symbol: symbol(input), period: allowed(input, 'period', PROPRIETARY_PERIODS, '1W') } }),
+"stock.proprietaryFlow": input => ({ method: 'GET', path: '/Market/GetTuDoanhByPeriod', query: { symbol: symbol(input), period: allowed(input, 'period', PROPRIETARY_PERIODS, '1W') } }),
 "stock.history": input => {
       const now = Date.now();
       return { method: 'GET', path: '/StockInfo/GetHistoricalData', query: { symbol: symbol(input), pageNumber: '1', pageSize: String(Math.max(20, Math.min(1000, Number(input && input.pageSize) || 260))), fromDate: isoDate(input && input.fromDate, now - 370 * 86400000), toDate: isoDate(input && input.toDate, now) } };
@@ -117,17 +120,24 @@ export const builders={
 "stock.financialHighlights": input => ({ method: 'GET', path: '/TechnicalAnalysis/GetFinancialHighlights', query: { symbol: symbol(input) } }),
 "stock.growth": input => ({ method: 'GET', path: '/StockInfo/GetGrowth', query: { symbol: symbol(input) } }),
 "stock.technical": input => ({ method: 'POST', path: '/TechnicalAnalysis/GetStockTARatings', body: [{ text: symbol(input), dateTime: new Date().toISOString() }] }),
-"stock.pivots": input => ({ method: 'GET', path: '/TechnicalAnalysis/GetPivotsV2', query: { symbol: symbol(input) } }),
+"stock.pivots": input => ({ method: 'GET', path: '/TechnicalAnalysis/GetPivots', query: { symbol: symbol(input) } }),
 "stock.holders": input => ({ method: 'GET', path: '/StockInfo/GetMajorShareHolders', query: { symbol: symbol(input) } }),
 "stock.holderDeals": input => ({ method: 'GET', path: '/StockInfo/GetMajorShareHolderDeals', query: { symbol: symbol(input) } }),
-"stock.events": input => ({ method: 'GET', path: '/Event/GetAll', query: { symbol: symbol(input), pageNumber: '1', pageSize: '30', sortColumn: 'exrightDate', isDesc: 'true' } }),
-"stock.dividends": input => ({ method: 'GET', path: '/Event/GetAll', query: { symbol: symbol(input), typeId: '13', pageNumber: '1', pageSize: '50', sortColumn: 'exrightDate', isDesc: 'true' } }),
+"stock.events": input => {
+  const today=Date.parse(todayVN());
+  const day=delta=>new Date(today+delta*86400000).toISOString().slice(0,10);
+  return builders['market.events']({symbol:symbol(input),page:1,pageSize:30,conditionCol:'exrightDate',fromDate:day(-365),toDate:day(31)});
+},
+"stock.dividends": input => ({requests:['13','15'].map(typeId=>({
+  key:typeId,method:'GET',path:'/Event/GetAll',
+  query:{symbol:symbol(input),typeId,pageNumber:'1',pageSize:'50',sortColumn:'exrightDate',isDesc:'true'}
+}))}),
 "stock.leadership": input => ({ method: 'GET', path: '/StockInfo/GetCompanyLeaderships', query: { symbol: symbol(input) } }),
 "stock.subCompanies": input => ({ method: 'GET', path: '/StockInfo/GetSubCompanies', query: { symbol: symbol(input) } }),
 "stock.ownership": input => ({ method: 'GET', path: '/StockInfo/GetCompanyOwnerships', query: { symbol: symbol(input) } }),
 "stock.charterCapitals": input => ({ method: 'GET', path: '/StockInfo/GetCharterCapitals', query: { symbol: symbol(input) } }),
 "stock.analysisSummary": input => ({ method: 'GET', path: '/StockInfo/GetAnalysisSummary', query: { symbol: symbol(input) } }),
-"stock.alerts": input => ({ method: 'GET', path: '/HistoricalAlert/GetAllBySymbolV2', query: { pageSize: '30', symbol: symbol(input) } }),
+"stock.alerts": input => ({ method: 'GET', path: '/HistoricalAlert/GetAllBySymbol', query: { pageSize: '30', symbol: symbol(input) } }),
 "stock.ma": input => ({ method: 'GET', path: '/StockInfo/GetMaData', query: { symbol: symbol(input) } }),
 "stock.financialStatements": input => {
       const sym = symbol(input);

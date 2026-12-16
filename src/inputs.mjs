@@ -67,7 +67,7 @@ export const inputSchemas = {
   'stock.chart':object({...sym,period}),
   'stock.tradingFlow':object({...sym,date:day}),'stock.liquidity':object({...sym,date:day}),'stock.liquidityHistory':object({...sym,date:day}),
   'stock.foreignFlow':object({...sym,period:z.enum(['1D','1W','1M','3M','6M','1Y']).default('1D')}),
-  'stock.proprietaryFlow':object({...sym,period:z.enum(['1W','1M','3M','6M','1Y'])}),
+  'stock.proprietaryFlow':object({...sym,period:z.enum(['1W','1M','6M','1Y','YTD'])}),
   'stock.history':object({...sym,fromDate:day,toDate:day,pageSize:z.number().int().min(20).max(1000).default(400)}),
   'stock.financialStatements':object({...sym,type:z.enum(['IncomeStatement','BalanceSheet']),compType:z.enum(['General','Bank','Security','Insurance']),time:z.enum(['quarter','year'])}),
   'market.kqkdOverview':object({exchanges:exchanges.default(['HSX','HNX','UPCOM'])})

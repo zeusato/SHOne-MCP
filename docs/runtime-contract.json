@@ -709,7 +709,7 @@
     },
     {
       "name": "get_top_stocks",
-      "description": "Top stocks by nine presets, heatmap or foreign trading. Results are upstream subsets, not the full universe. Unknown numeric scales must not be used in calculations.",
+      "description": "Top stocks by nine presets (symbolInterested may return only symbols), heatmap or foreign trading. Results are upstream subsets, not the full universe. Unknown numeric scales must not be used in calculations.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -1348,7 +1348,7 @@
     },
     {
       "name": "get_corporate_events",
-      "description": "List events, dividends or event detail. Select a date field and explicit dates for market events. Use a recent list ID for detail. Empty does not mean no corporate risks.",
+      "description": "Stock events span -365 to +31 days. Dividend parts 13 and 15 may overlap. Check entitlement dates before summing. Select a date field and explicit dates for market events. Use a recent list ID for detail. Empty does not mean no corporate risks.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -1884,7 +1884,7 @@
     },
     {
       "name": "get_derivative_data",
-      "description": "Derivative REST chart, trades, active/foreign flow, MA and technical ratings. Use rolling aliases, not stale exchange-code mappings. Chart uses two HTTP requests with separate periods. Foreign overview is degraded upstream.",
+      "description": "Derivative REST chart, trades, active/foreign flow, MA and technical ratings. Use rolling aliases, not stale exchange-code mappings. Chart uses two HTTP requests with separate periods. Foreign overview uses latest signed Fialda chart points only for 1D (gross null). Longer periods use totals. Older intraday trades may be unavailable.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -2652,7 +2652,7 @@
     },
     {
       "name": "get_stock_flows",
-      "description": "Active, foreign, proprietary and shareholder trading. Keep date/period and unknown units explicit. Missing buy/sell operands do not become zero.",
+      "description": "Active, foreign, proprietary and shareholder trading. Proprietary periods are 1W, 1M, 6M, 1Y, YTD. Keep date/period and unknown units explicit. Missing buy/sell operands do not become zero.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -2765,9 +2765,9 @@
                           "enum": [
                             "1W",
                             "1M",
-                            "3M",
                             "6M",
-                            "1Y"
+                            "1Y",
+                            "YTD"
                           ]
                         }
                       },
@@ -2839,7 +2839,7 @@
     },
     {
       "name": "get_financial_data",
-      "description": "Snapshot, highlights, growth, income statements and balance sheets. Reports are newest first; follow coverage.nextOutputOffset for older reports using identical inputs. Choose company type explicitly. Quarter 5 is annual. Snapshot price/marketcap are not current quotes. Snapshot/highlights charterCapital is an ambiguous upstream label and may mean equity; consult profile, balance sheet and evidence.fieldNotes before interpreting it. Consult dictionary before calculations.",
+      "description": "Snapshot, highlights, growth, income statements and balance sheets. Reports are newest first; follow coverage.nextOutputOffset for older reports using identical inputs. Choose company type explicitly. Quarter 5 is annual. Highlights exclude non-report quarter 0. Snapshot price/marketcap are not current quotes. Snapshot/highlights charterCapital is an ambiguous upstream label and may mean equity; consult profile, balance sheet and evidence.fieldNotes before interpreting it. Consult dictionary before calculations.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -3212,7 +3212,7 @@
     },
     {
       "name": "get_earnings_overview",
-      "description": "Earnings disclosure metadata and available digitized numbers. Null revenue/profit in a new disclosure is not a completed financial statement.",
+      "description": "Earnings disclosures in data.item1, up to 100 rows per call. Repeat identical request with coverage.nextOutputOffset as outputOffset until null. Null revenue/profit in a new disclosure is not a completed financial statement.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -3686,9 +3686,9 @@
     {
       "operation": "market.indexForeignOverview",
       "tool": "get_index_foreign_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "passthrough",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -3840,6 +3840,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.indexForeignOverview",
         "RAW-market.indexForeignOverview",
         "LIVE-market.indexForeignOverview"
@@ -3851,9 +3852,9 @@
     {
       "operation": "market.indexForeignChart",
       "tool": "get_index_foreign_chart",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "passthrough",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4013,6 +4014,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.indexForeignChart",
         "RAW-market.indexForeignChart",
         "LIVE-market.indexForeignChart"
@@ -4024,9 +4026,9 @@
     {
       "operation": "market.securityChart",
       "tool": "get_security_chart",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "passthrough",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4188,6 +4190,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.securityChart",
         "RAW-market.securityChart",
         "LIVE-market.securityChart"
@@ -4199,9 +4202,9 @@
     {
       "operation": "market.rotationHistory",
       "tool": "get_rotation_history",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "passthrough",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4343,13 +4346,13 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetHistoricalData",
-              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetHistoricalData?symbol=9000&pageNumber=1&pageSize=80&fromDate=2026-07-17T07%3A18%3A11.351Z&toDate=2026-12-13T07%3A18%3A11.351Z",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetHistoricalData?symbol=9000&pageNumber=1&pageSize=80&fromDate=2026-07-19T10%3A42%3A47.795Z&toDate=2026-12-15T10%3A42%3A47.795Z",
               "query": {
                 "symbol": "9000",
                 "pageNumber": "1",
                 "pageSize": "80",
-                "fromDate": "2026-07-17T07:18:11.351Z",
-                "toDate": "2026-12-13T07:18:11.351Z"
+                "fromDate": "2026-07-19T10:42:47.795Z",
+                "toDate": "2026-12-15T10:42:47.795Z"
               }
             }
           ]
@@ -4372,6 +4375,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.rotationHistory",
         "RAW-market.rotationHistory",
         "LIVE-market.rotationHistory"
@@ -4383,9 +4387,9 @@
     {
       "operation": "market.basket",
       "tool": "get_index_constituents",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "passthrough",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4439,6 +4443,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.basket",
         "RAW-market.basket",
         "LIVE-market.basket"
@@ -4450,9 +4455,9 @@
     {
       "operation": "market.breadth",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeBreadth",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4642,6 +4647,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.breadth",
         "RAW-market.breadth",
         "LIVE-market.breadth"
@@ -4653,9 +4659,9 @@
     {
       "operation": "market.cashFlow",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeCashFlow",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -4832,6 +4838,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.cashFlow",
         "RAW-market.cashFlow",
         "LIVE-market.cashFlow"
@@ -4843,9 +4850,9 @@
     {
       "operation": "market.influence",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeInfluence",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -5039,6 +5046,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.influence",
         "RAW-market.influence",
         "LIVE-market.influence"
@@ -5050,9 +5058,9 @@
     {
       "operation": "market.sectors",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeSectors",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -5312,6 +5320,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.sectors",
         "RAW-market.sectors",
         "LIVE-market.sectors"
@@ -5323,9 +5332,9 @@
     {
       "operation": "market.news",
       "tool": "get_market_news",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeNews",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -5640,6 +5649,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.news",
         "RAW-market.news",
         "LIVE-market.news"
@@ -5651,9 +5661,9 @@
     {
       "operation": "market.newsDetail",
       "tool": "get_market_news",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeNewsDetail",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -5812,6 +5822,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.newsDetail",
         "RAW-market.newsDetail",
         "LIVE-market.newsDetail"
@@ -5823,9 +5834,9 @@
     {
       "operation": "market.events",
       "tool": "get_corporate_events",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeEvents",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -6261,6 +6272,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.events",
         "RAW-market.events",
         "LIVE-market.events"
@@ -6272,9 +6284,9 @@
     {
       "operation": "market.eventDetail",
       "tool": "get_corporate_events",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeEventDetail",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -6489,6 +6501,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.eventDetail",
         "RAW-market.eventDetail",
         "LIVE-market.eventDetail"
@@ -6500,9 +6513,9 @@
     {
       "operation": "market.derivativeChart",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeChart",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -6750,6 +6763,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.derivativeChart",
         "RAW-market.derivativeChart",
         "LIVE-market.derivativeChart"
@@ -6761,9 +6775,9 @@
     {
       "operation": "market.intradayMatches",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeTrades",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -6906,9 +6920,11 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.intradayMatches",
         "RAW-market.intradayMatches",
-        "LIVE-market.intradayMatches"
+        "LIVE-market.intradayMatches",
+        "V2-INTRADAY"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -6917,9 +6933,9 @@
     {
       "operation": "market.derivativeTrades",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeTrades",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -7062,9 +7078,11 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.derivativeTrades",
         "RAW-market.derivativeTrades",
-        "LIVE-market.derivativeTrades"
+        "LIVE-market.derivativeTrades",
+        "V2-INTRADAY"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -7073,9 +7091,9 @@
     {
       "operation": "market.activeTrading",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeActiveTrading",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -7530,6 +7548,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.activeTrading",
         "RAW-market.activeTrading",
         "LIVE-market.activeTrading"
@@ -7541,9 +7560,9 @@
     {
       "operation": "market.derivativeActiveTrading",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeActiveTrading",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -7998,6 +8017,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.derivativeActiveTrading",
         "RAW-market.derivativeActiveTrading",
         "LIVE-market.derivativeActiveTrading"
@@ -8009,9 +8029,9 @@
     {
       "operation": "market.foreignChart",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeForeignChart",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -8175,6 +8195,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.foreignChart",
         "RAW-market.foreignChart",
         "LIVE-market.foreignChart"
@@ -8186,9 +8207,9 @@
     {
       "operation": "market.foreignOverview",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeForeignOverview",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -8227,11 +8248,120 @@
       },
       "rawSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {},
-        "additionalProperties": {
-          "$ref": "#/$defs/__schema0"
-        },
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "totalForeignerBuyVol": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalForeignerSellVol": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalForeignerBuyValue": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalForeignerSellValue": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalVolume": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalValue": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "totalForeignerBuyVol",
+              "totalForeignerSellVol",
+              "totalForeignerBuyValue",
+              "totalForeignerSellValue"
+            ],
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tradingVolumeChart": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dateTime": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "dateTime",
+                    "value"
+                  ],
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                }
+              },
+              "tradingValueChart": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dateTime": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "dateTime",
+                    "value"
+                  ],
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "tradingVolumeChart",
+              "tradingValueChart"
+            ],
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            }
+          }
+        ],
         "$defs": {
           "__schema0": {
             "anyOf": [
@@ -8275,13 +8405,32 @@
           },
           "requests": [
             {
-              "key": "0",
+              "key": "netChart",
               "method": "GET",
-              "path": "/Home/GetForeignerTradingMarketOverviewV2",
-              "url": "https://v2papi.fialda.com/api/services/app/Home/GetForeignerTradingMarketOverviewV2?indexCode=VN30F1M&chartPedirod=oneDay",
+              "path": "/Home/GetForeignerTradingChart",
+              "url": "https://api1f.fialda.vn/api/v2/Home/GetForeignerTradingChart?indexCode=VN30F1M&chartPedirod=oneDay",
               "query": {
                 "indexCode": "VN30F1M",
                 "chartPedirod": "oneDay"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "VECTOR-095",
+          "input": {
+            "symbol": "VN30F1M",
+            "period": "1W"
+          },
+          "requests": [
+            {
+              "key": "0",
+              "method": "GET",
+              "path": "/Home/GetForeignerTradingMarketOverview",
+              "url": "https://api1f.fialda.vn/api/v2/Home/GetForeignerTradingMarketOverview?indexCode=VN30F1M&chartPedirod=oneWeek",
+              "query": {
+                "indexCode": "VN30F1M",
+                "chartPedirod": "oneWeek"
               }
             }
           ]
@@ -8289,17 +8438,26 @@
       ],
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
-        "exceptions": {},
+        "exceptions": {
+          "1D": "latest tradingVolumeChart and tradingValueChart points -> netVol and netValue with separate times. Gross and totals null",
+          "1W..1Y": "overview fields preserved, gross buy minus gross sell when both available"
+        },
         "units": {},
-        "transformations": [],
+        "transformations": [
+          "Latest signed chart points independently by dateTime. No summation or gross inference."
+        ],
         "fieldNotes": {},
-        "warnings": [],
+        "warnings": [
+          "ONE_DAY_NET_CHART_ONLY_GROSS_UNAVAILABLE"
+        ],
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.foreignOverview",
         "RAW-market.foreignOverview",
-        "LIVE-market.foreignOverview"
+        "LIVE-market.foreignOverview",
+        "V2-FOREIGN"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -8308,9 +8466,9 @@
     {
       "operation": "market.maData",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeMaData",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -8441,6 +8599,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.maData",
         "RAW-market.maData",
         "LIVE-market.maData"
@@ -8452,9 +8611,9 @@
     {
       "operation": "market.derivativeTechnical",
       "tool": "get_derivative_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDerivativeTechnical",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -8646,6 +8805,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.derivativeTechnical",
         "RAW-market.derivativeTechnical",
         "LIVE-market.derivativeTechnical"
@@ -8657,9 +8817,9 @@
     {
       "operation": "market.liquidity",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -8843,12 +9003,12 @@
               "key": "0",
               "method": "GET",
               "path": "/Derivative/GetChartData",
-              "url": "https://api1f.fialda.vn/api/v2/Derivative/GetChartData?symbol=VNINDEX&interval=1m&fromDate=2026-12-14T00%3A00%3A00%2B07%3A00&toDate=2026-12-14T23%3A59%3A59%2B07%3A00",
+              "url": "https://api1f.fialda.vn/api/v2/Derivative/GetChartData?symbol=VNINDEX&interval=1m&fromDate=2026-12-16T00%3A00%3A00%2B07%3A00&toDate=2026-12-16T23%3A59%3A59%2B07%3A00",
               "query": {
                 "symbol": "VNINDEX",
                 "interval": "1m",
-                "fromDate": "2026-12-14T00:00:00+07:00",
-                "toDate": "2026-12-14T23:59:59+07:00"
+                "fromDate": "2026-12-16T00:00:00+07:00",
+                "toDate": "2026-12-16T23:59:59+07:00"
               }
             }
           ]
@@ -8864,6 +9024,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.liquidity",
         "RAW-market.liquidity",
         "LIVE-market.liquidity"
@@ -8875,9 +9036,9 @@
     {
       "operation": "market.liquidityHistory",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeLiquidityHistory",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -9089,6 +9250,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.liquidityHistory",
         "RAW-market.liquidityHistory",
         "LIVE-market.liquidityHistory"
@@ -9100,9 +9262,9 @@
     {
       "operation": "market.liquidityDaily",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeLiquidityDaily",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -9555,13 +9717,13 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetHistoricalData",
-              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetHistoricalData?symbol=VNINDEX&pageNumber=1&pageSize=400&fromDate=2025-11-09T07%3A18%3A11.388Z&toDate=2026-12-14T07%3A18%3A11.388Z",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetHistoricalData?symbol=VNINDEX&pageNumber=1&pageSize=400&fromDate=2025-11-11T10%3A42%3A47.818Z&toDate=2026-12-16T10%3A42%3A47.818Z",
               "query": {
                 "symbol": "VNINDEX",
                 "pageNumber": "1",
                 "pageSize": "400",
-                "fromDate": "2025-11-09T07:18:11.388Z",
-                "toDate": "2026-12-14T07:18:11.388Z"
+                "fromDate": "2025-11-11T10:42:47.818Z",
+                "toDate": "2026-12-16T10:42:47.818Z"
               }
             }
           ]
@@ -9577,6 +9739,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.liquidityDaily",
         "RAW-market.liquidityDaily",
         "LIVE-market.liquidityDaily"
@@ -9588,9 +9751,9 @@
     {
       "operation": "market.tradingSpeed",
       "tool": "get_market_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeTradingSpeed",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -9773,6 +9936,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.tradingSpeed",
         "RAW-market.tradingSpeed",
         "LIVE-market.tradingSpeed"
@@ -9784,9 +9948,9 @@
     {
       "operation": "market.heatmap",
       "tool": "get_top_stocks",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeHeatMap",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -9937,6 +10101,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.heatmap",
         "RAW-market.heatmap",
         "LIVE-market.heatmap"
@@ -9948,9 +10113,9 @@
     {
       "operation": "market.topStocks",
       "tool": "get_top_stocks",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeTopStocks",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "oneOf": [
@@ -10358,80 +10523,8 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "anyOf": [
           {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "symbol": {
-                  "type": "string"
-                },
-                "percent5D": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "percent10D": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "percent20D": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "percent50D": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "eps_TTM": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "pe": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "rS52W": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "growth_MRQ": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "growth_TTM": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                }
-              },
-              "required": [
-                "symbol"
-              ],
-              "additionalProperties": {
-                "$ref": "#/$defs/__schema0"
-              }
-            }
-          },
-          {
-            "type": "object",
-            "properties": {
-              "items": {
+            "anyOf": [
+              {
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -10502,17 +10595,100 @@
                   }
                 }
               },
-              "totalCount": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 9007199254740991
+              {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "symbol": {
+                          "type": "string"
+                        },
+                        "percent5D": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "percent10D": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "percent20D": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "percent50D": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "eps_TTM": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "pe": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "rS52W": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "growth_MRQ": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "growth_TTM": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "symbol"
+                      ],
+                      "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                      }
+                    }
+                  },
+                  "totalCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/$defs/__schema0"
+                }
               }
-            },
-            "required": [
-              "items"
-            ],
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema0"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{2,12}$"
             }
           }
         ],
@@ -10795,7 +10971,9 @@
       ],
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
-        "exceptions": {},
+        "exceptions": {
+          "symbolInterested": "string[] -> {symbol}[] with no implied quote"
+        },
         "units": {},
         "transformations": [],
         "fieldNotes": {},
@@ -10805,9 +10983,11 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.topStocks",
         "RAW-market.topStocks",
-        "LIVE-market.topStocks"
+        "LIVE-market.topStocks",
+        "V2-INTEREST"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -10816,9 +10996,9 @@
     {
       "operation": "market.foreignTop",
       "tool": "get_top_stocks",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeForeignTop",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -11038,6 +11218,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.foreignTop",
         "RAW-market.foreignTop",
         "LIVE-market.foreignTop"
@@ -11049,9 +11230,9 @@
     {
       "operation": "market.indexChart",
       "tool": "get_index_chart",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeIndexSeries",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -11223,6 +11404,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.indexChart",
         "RAW-market.indexChart",
         "LIVE-market.indexChart"
@@ -11234,9 +11416,9 @@
     {
       "operation": "market.world",
       "tool": "get_world_markets",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeWorld",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -11786,6 +11968,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.world",
         "RAW-market.world",
         "LIVE-market.world"
@@ -11797,9 +11980,9 @@
     {
       "operation": "market.worldChart",
       "tool": "get_world_markets",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeIndexSeries",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -12042,6 +12225,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.worldChart",
         "RAW-market.worldChart",
         "LIVE-market.worldChart"
@@ -12053,9 +12237,9 @@
     {
       "operation": "macro.series",
       "tool": "get_macro_series",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeMacroSeries",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -12511,6 +12695,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-macro.series",
         "RAW-macro.series",
         "LIVE-macro.series"
@@ -12522,9 +12707,9 @@
     {
       "operation": "stock.chart",
       "tool": "get_stock_prices",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeIndexSeries",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -12688,6 +12873,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.chart",
         "RAW-stock.chart",
         "LIVE-stock.chart"
@@ -12699,9 +12885,9 @@
     {
       "operation": "stock.tradingFlow",
       "tool": "get_stock_flows",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeStockTradingFlow",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -13133,6 +13319,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.tradingFlow",
         "RAW-stock.tradingFlow",
         "LIVE-stock.tradingFlow"
@@ -13144,9 +13331,9 @@
     {
       "operation": "stock.liquidity",
       "tool": "get_stock_prices",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeLiquidity",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -13350,6 +13537,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.liquidity",
         "RAW-stock.liquidity",
         "LIVE-stock.liquidity"
@@ -13361,9 +13549,9 @@
     {
       "operation": "stock.liquidityHistory",
       "tool": "get_stock_prices",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeLiquidityHistory",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -13567,6 +13755,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.liquidityHistory",
         "RAW-stock.liquidityHistory",
         "LIVE-stock.liquidityHistory"
@@ -13578,9 +13767,9 @@
     {
       "operation": "stock.foreignFlow",
       "tool": "get_stock_flows",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeForeignFlow",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -13735,6 +13924,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.foreignFlow",
         "RAW-stock.foreignFlow",
         "LIVE-stock.foreignFlow"
@@ -13746,9 +13936,9 @@
     {
       "operation": "stock.proprietaryFlow",
       "tool": "get_stock_flows",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -13762,9 +13952,9 @@
             "enum": [
               "1W",
               "1M",
-              "3M",
               "6M",
-              "1Y"
+              "1Y",
+              "YTD"
             ]
           }
         },
@@ -13893,11 +14083,30 @@
             {
               "key": "0",
               "method": "GET",
-              "path": "/Market/GetTuDoanhByPeriodV2",
-              "url": "https://v2papi.fialda.com/api/services/app/Market/GetTuDoanhByPeriodV2?symbol=FPT&period=1W",
+              "path": "/Market/GetTuDoanhByPeriod",
+              "url": "https://api1f.fialda.vn/api/v2/Market/GetTuDoanhByPeriod?symbol=FPT&period=1W",
               "query": {
                 "symbol": "FPT",
                 "period": "1W"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "VECTOR-096",
+          "input": {
+            "symbol": "FPT",
+            "period": "YTD"
+          },
+          "requests": [
+            {
+              "key": "0",
+              "method": "GET",
+              "path": "/Market/GetTuDoanhByPeriod",
+              "url": "https://api1f.fialda.vn/api/v2/Market/GetTuDoanhByPeriod?symbol=FPT&period=YTD",
+              "query": {
+                "symbol": "FPT",
+                "period": "YTD"
               }
             }
           ]
@@ -13913,6 +14122,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.proprietaryFlow",
         "RAW-stock.proprietaryFlow",
         "LIVE-stock.proprietaryFlow"
@@ -13924,9 +14134,9 @@
     {
       "operation": "stock.history",
       "tool": "get_stock_prices",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeHistory",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -14307,6 +14517,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.history",
         "RAW-stock.history",
         "LIVE-stock.history",
@@ -14319,9 +14530,9 @@
     {
       "operation": "stock.financialStatements",
       "tool": "get_financial_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeFinancialStatements",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -14480,7 +14691,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_General",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_General?symbol=FPT&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_General?symbol=FPT&isQuarterReport=true",
               "query": {
                 "symbol": "FPT",
                 "isQuarterReport": "true"
@@ -14501,7 +14712,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_General",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_General?symbol=FPT&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_General?symbol=FPT&isQuarterReport=false",
               "query": {
                 "symbol": "FPT",
                 "isQuarterReport": "false"
@@ -14522,7 +14733,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Bank",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Bank?symbol=VCB&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Bank?symbol=VCB&isQuarterReport=true",
               "query": {
                 "symbol": "VCB",
                 "isQuarterReport": "true"
@@ -14543,7 +14754,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Bank",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Bank?symbol=VCB&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Bank?symbol=VCB&isQuarterReport=false",
               "query": {
                 "symbol": "VCB",
                 "isQuarterReport": "false"
@@ -14564,7 +14775,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Security",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Security?symbol=SSI&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Security?symbol=SSI&isQuarterReport=true",
               "query": {
                 "symbol": "SSI",
                 "isQuarterReport": "true"
@@ -14585,7 +14796,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Security",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Security?symbol=SSI&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Security?symbol=SSI&isQuarterReport=false",
               "query": {
                 "symbol": "SSI",
                 "isQuarterReport": "false"
@@ -14606,7 +14817,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Insurance",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Insurance?symbol=BVH&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Insurance?symbol=BVH&isQuarterReport=true",
               "query": {
                 "symbol": "BVH",
                 "isQuarterReport": "true"
@@ -14627,7 +14838,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_IncomeStatement_Insurance",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_IncomeStatement_Insurance?symbol=BVH&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_IncomeStatement_Insurance?symbol=BVH&isQuarterReport=false",
               "query": {
                 "symbol": "BVH",
                 "isQuarterReport": "false"
@@ -14648,7 +14859,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_General",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_General?symbol=FPT&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_General?symbol=FPT&isQuarterReport=true",
               "query": {
                 "symbol": "FPT",
                 "isQuarterReport": "true"
@@ -14669,7 +14880,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_General",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_General?symbol=FPT&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_General?symbol=FPT&isQuarterReport=false",
               "query": {
                 "symbol": "FPT",
                 "isQuarterReport": "false"
@@ -14690,7 +14901,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Bank",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Bank?symbol=VCB&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Bank?symbol=VCB&isQuarterReport=true",
               "query": {
                 "symbol": "VCB",
                 "isQuarterReport": "true"
@@ -14711,7 +14922,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Bank",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Bank?symbol=VCB&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Bank?symbol=VCB&isQuarterReport=false",
               "query": {
                 "symbol": "VCB",
                 "isQuarterReport": "false"
@@ -14732,7 +14943,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Security",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Security?symbol=SSI&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Security?symbol=SSI&isQuarterReport=true",
               "query": {
                 "symbol": "SSI",
                 "isQuarterReport": "true"
@@ -14753,7 +14964,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Security",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Security?symbol=SSI&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Security?symbol=SSI&isQuarterReport=false",
               "query": {
                 "symbol": "SSI",
                 "isQuarterReport": "false"
@@ -14774,7 +14985,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Insurance",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Insurance?symbol=BVH&isQuarterReport=true",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Insurance?symbol=BVH&isQuarterReport=true",
               "query": {
                 "symbol": "BVH",
                 "isQuarterReport": "true"
@@ -14795,7 +15006,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetFS_BalanceSheet_Insurance",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetFS_BalanceSheet_Insurance?symbol=BVH&isQuarterReport=false",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetFS_BalanceSheet_Insurance?symbol=BVH&isQuarterReport=false",
               "query": {
                 "symbol": "BVH",
                 "isQuarterReport": "false"
@@ -14821,6 +15032,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.financialStatements",
         "RAW-stock.financialStatements",
         "LIVE-stock.financialStatements",
@@ -14834,9 +15046,9 @@
     {
       "operation": "market.kqkdOverview",
       "tool": "get_earnings_overview",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeKqkdOverview",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -15078,9 +15290,13 @@
       ],
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
-        "exceptions": {},
+        "exceptions": {
+          "item1": "source order, pages up to 100 via outputOffset before cap. item2 news omitted"
+        },
         "units": {},
-        "transformations": [],
+        "transformations": [
+          "Window item1 disclosures in source order. Ancillary item2 news excluded."
+        ],
         "fieldNotes": {},
         "warnings": [
           "DISCLOSURE_METADATA_IS_NOT_DIGITIZED_FINANCIAL_DATA"
@@ -15088,9 +15304,11 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-market.kqkdOverview",
         "RAW-market.kqkdOverview",
-        "LIVE-market.kqkdOverview"
+        "LIVE-market.kqkdOverview",
+        "V2-FILINGS"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -15099,9 +15317,9 @@
     {
       "operation": "stock.profile",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeProfile",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -15320,7 +15538,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetCompanyProfile",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetCompanyProfile?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetCompanyProfile?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -15348,6 +15566,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.profile",
         "RAW-stock.profile",
         "LIVE-stock.profile"
@@ -15359,9 +15578,9 @@
     {
       "operation": "stock.financialSnapshot",
       "tool": "get_financial_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeFinancialSnapshot",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -15434,7 +15653,7 @@
               "key": "0",
               "method": "POST",
               "path": "/TechnicalAnalysis/GetAllFinancialHighlights",
-              "url": "https://v2papi.fialda.com/api/services/app/TechnicalAnalysis/GetAllFinancialHighlights",
+              "url": "https://api1f.fialda.vn/api/v2/TechnicalAnalysis/GetAllFinancialHighlights",
               "query": {},
               "body": [
                 {
@@ -15465,6 +15684,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.financialSnapshot",
         "RAW-stock.financialSnapshot",
         "LIVE-stock.financialSnapshot",
@@ -15477,9 +15697,9 @@
     {
       "operation": "stock.financialHighlights",
       "tool": "get_financial_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeFinancialHighlights",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -15509,7 +15729,7 @@
                 },
                 "quarter": {
                   "type": "integer",
-                  "minimum": 1,
+                  "minimum": 0,
                   "maximum": 5
                 }
               },
@@ -15537,7 +15757,7 @@
                     },
                     "quarter": {
                       "type": "integer",
-                      "minimum": 1,
+                      "minimum": 0,
                       "maximum": 5
                     }
                   },
@@ -15609,7 +15829,7 @@
               "key": "0",
               "method": "GET",
               "path": "/TechnicalAnalysis/GetFinancialHighlights",
-              "url": "https://v2papi.fialda.com/api/services/app/TechnicalAnalysis/GetFinancialHighlights?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/TechnicalAnalysis/GetFinancialHighlights?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -15620,7 +15840,7 @@
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
         "exceptions": {
-          "quarter": "reportKind: 5→annual, 1..4→quarterly",
+          "quarter": "0 excluded with warning. reportKind: 5→annual, 1..4→quarterly",
           "year/quarter": "descending before row/byte limits; evidence.period.periods describes returned window; latestAvailablePeriod describes newest upstream report"
         },
         "units": {},
@@ -15637,9 +15857,11 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.financialHighlights",
         "RAW-stock.financialHighlights",
         "LIVE-stock.financialHighlights",
+        "V2-Q0",
         "FIN-ORDER",
         "FIN-WINDOW-stock.financialHighlights",
         "QUALITY-CAPITAL-SNAPSHOT"
@@ -15651,9 +15873,9 @@
     {
       "operation": "stock.growth",
       "tool": "get_financial_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGrowth",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -15843,7 +16065,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetGrowth",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetGrowth?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetGrowth?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -15861,6 +16083,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.growth",
         "RAW-stock.growth",
         "LIVE-stock.growth"
@@ -15872,9 +16095,9 @@
     {
       "operation": "stock.technical",
       "tool": "get_technical_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -16038,7 +16261,7 @@
               "body": [
                 {
                   "text": "FPT",
-                  "dateTime": "2026-12-14T07:18:11.410Z"
+                  "dateTime": "2026-12-16T10:42:47.832Z"
                 }
               ]
             }
@@ -16057,6 +16280,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.technical",
         "RAW-stock.technical",
         "LIVE-stock.technical"
@@ -16068,9 +16292,9 @@
     {
       "operation": "stock.pivots",
       "tool": "get_technical_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -16206,8 +16430,8 @@
             {
               "key": "0",
               "method": "GET",
-              "path": "/TechnicalAnalysis/GetPivotsV2",
-              "url": "https://v2papi.fialda.com/api/services/app/TechnicalAnalysis/GetPivotsV2?symbol=FPT",
+              "path": "/TechnicalAnalysis/GetPivots",
+              "url": "https://api1f.fialda.vn/api/v2/TechnicalAnalysis/GetPivots?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -16229,6 +16453,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.pivots",
         "RAW-stock.pivots",
         "LIVE-stock.pivots",
@@ -16241,9 +16466,9 @@
     {
       "operation": "stock.holders",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -16393,7 +16618,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetMajorShareHolders",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetMajorShareHolders?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetMajorShareHolders?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -16411,6 +16636,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.holders",
         "RAW-stock.holders",
         "LIVE-stock.holders"
@@ -16422,9 +16648,9 @@
     {
       "operation": "stock.holderDeals",
       "tool": "get_stock_flows",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeMajorShareholderDeals",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -16590,7 +16816,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetMajorShareHolderDeals",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetMajorShareHolderDeals?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetMajorShareHolderDeals?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -16620,6 +16846,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.holderDeals",
         "RAW-stock.holderDeals",
         "LIVE-stock.holderDeals"
@@ -16631,9 +16858,9 @@
     {
       "operation": "stock.events",
       "tool": "get_corporate_events",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -16991,15 +17218,22 @@
           "requests": [
             {
               "key": "0",
-              "method": "GET",
-              "path": "/Event/GetAll",
-              "url": "https://v2papi.fialda.com/api/services/app/Event/GetAll?symbol=FPT&pageNumber=1&pageSize=30&sortColumn=exrightDate&isDesc=true",
-              "query": {
-                "symbol": "FPT",
-                "pageNumber": "1",
-                "pageSize": "30",
-                "sortColumn": "exrightDate",
-                "isDesc": "true"
+              "method": "POST",
+              "path": "/Event/GetBriefEvents",
+              "url": "https://api1f.fialda.vn/api/v2/Event/GetBriefEvents",
+              "query": {},
+              "body": {
+                "pageNumber": 1,
+                "pageSize": 30,
+                "symbols": [
+                  "FPT"
+                ],
+                "wlIds": [],
+                "plIds": [],
+                "thiTruong": false,
+                "conditionCol": "exrightDate",
+                "fromDate": "2025-12-16T00:00:00+07:00",
+                "toDate": "2027-01-16T23:59:59+07:00"
               }
             }
           ]
@@ -17007,17 +17241,23 @@
       ],
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
-        "exceptions": {},
+        "exceptions": {
+          "symbol": "POST GetBriefEvents, exrightDate window -365..+31 days in Vietnam, first 30 rows"
+        },
         "units": {},
         "transformations": [],
         "fieldNotes": {},
-        "warnings": [],
+        "warnings": [
+          "EXRIGHT_DATE_MINUS_365_PLUS_31_DAYS_FIRST_PAGE"
+        ],
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.events",
         "RAW-stock.events",
-        "LIVE-stock.events"
+        "LIVE-stock.events",
+        "V2-EVENTS"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -17026,9 +17266,9 @@
     {
       "operation": "stock.dividends",
       "tool": "get_corporate_events",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeDividendHistory",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -17385,13 +17625,27 @@
           },
           "requests": [
             {
-              "key": "0",
+              "key": "13",
               "method": "GET",
               "path": "/Event/GetAll",
-              "url": "https://v2papi.fialda.com/api/services/app/Event/GetAll?symbol=FPT&typeId=13&pageNumber=1&pageSize=50&sortColumn=exrightDate&isDesc=true",
+              "url": "https://api1f.fialda.vn/api/v2/Event/GetAll?symbol=FPT&typeId=13&pageNumber=1&pageSize=50&sortColumn=exrightDate&isDesc=true",
               "query": {
                 "symbol": "FPT",
                 "typeId": "13",
+                "pageNumber": "1",
+                "pageSize": "50",
+                "sortColumn": "exrightDate",
+                "isDesc": "true"
+              }
+            },
+            {
+              "key": "15",
+              "method": "GET",
+              "path": "/Event/GetAll",
+              "url": "https://api1f.fialda.vn/api/v2/Event/GetAll?symbol=FPT&typeId=15&pageNumber=1&pageSize=50&sortColumn=exrightDate&isDesc=true",
+              "query": {
+                "symbol": "FPT",
+                "typeId": "15",
                 "pageNumber": "1",
                 "pageSize": "50",
                 "sortColumn": "exrightDate",
@@ -17403,17 +17657,23 @@
       ],
       "rawToDto": {
         "default": "Preserve validated JSON keys and nulls; sanitize source text; bounded arrays/strings; unknown field units upstream_unverified",
-        "exceptions": {},
+        "exceptions": {
+          "typeId": "13 and 15 returned as distinct parts, possible overlapping entitlements. Do not sum blindly"
+        },
         "units": {},
         "transformations": [],
         "fieldNotes": {},
-        "warnings": [],
+        "warnings": [
+          "SEPARATE_EVENT_TYPES_13_15_MAY_OVERLAP_CHECK_ENTITLEMENT_BEFORE_SUMMING"
+        ],
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.dividends",
         "RAW-stock.dividends",
-        "LIVE-stock.dividends"
+        "LIVE-stock.dividends",
+        "V2-EVENTS"
       ],
       "liveNode": null,
       "liveVercel": null,
@@ -17422,9 +17682,9 @@
     {
       "operation": "stock.leadership",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -17586,7 +17846,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetCompanyLeaderships",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetCompanyLeaderships?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetCompanyLeaderships?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -17604,6 +17864,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.leadership",
         "RAW-stock.leadership",
         "LIVE-stock.leadership"
@@ -17615,9 +17876,9 @@
     {
       "operation": "stock.subCompanies",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -17767,7 +18028,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetSubCompanies",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetSubCompanies?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetSubCompanies?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -17785,6 +18046,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.subCompanies",
         "RAW-stock.subCompanies",
         "LIVE-stock.subCompanies"
@@ -17796,9 +18058,9 @@
     {
       "operation": "stock.ownership",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -17902,7 +18164,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetCompanyOwnerships",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetCompanyOwnerships?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetCompanyOwnerships?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -17920,6 +18182,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.ownership",
         "RAW-stock.ownership",
         "LIVE-stock.ownership"
@@ -17931,9 +18194,9 @@
     {
       "operation": "stock.charterCapitals",
       "tool": "get_company_profile",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -18061,7 +18324,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetCharterCapitals",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetCharterCapitals?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetCharterCapitals?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -18083,6 +18346,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.charterCapitals",
         "RAW-stock.charterCapitals",
         "LIVE-stock.charterCapitals",
@@ -18095,9 +18359,9 @@
     {
       "operation": "stock.analysisSummary",
       "tool": "get_technical_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -18164,7 +18428,7 @@
               "key": "0",
               "method": "GET",
               "path": "/StockInfo/GetAnalysisSummary",
-              "url": "https://v2papi.fialda.com/api/services/app/StockInfo/GetAnalysisSummary?symbol=FPT",
+              "url": "https://api1f.fialda.vn/api/v2/StockInfo/GetAnalysisSummary?symbol=FPT",
               "query": {
                 "symbol": "FPT"
               }
@@ -18182,6 +18446,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.analysisSummary",
         "RAW-stock.analysisSummary",
         "LIVE-stock.analysisSummary"
@@ -18193,9 +18458,9 @@
     {
       "operation": "stock.alerts",
       "tool": "get_technical_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalizeGenericList",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -18354,8 +18619,8 @@
             {
               "key": "0",
               "method": "GET",
-              "path": "/HistoricalAlert/GetAllBySymbolV2",
-              "url": "https://v2papi.fialda.com/api/services/app/HistoricalAlert/GetAllBySymbolV2?pageSize=30&symbol=FPT",
+              "path": "/HistoricalAlert/GetAllBySymbol",
+              "url": "https://api1f.fialda.vn/api/v2/HistoricalAlert/GetAllBySymbol?pageSize=30&symbol=FPT",
               "query": {
                 "pageSize": "30",
                 "symbol": "FPT"
@@ -18374,6 +18639,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.alerts",
         "RAW-stock.alerts",
         "LIVE-stock.alerts"
@@ -18385,9 +18651,9 @@
     {
       "operation": "stock.ma",
       "tool": "get_technical_data",
-      "source": "SHOne 72e3192 / 2026-12-14",
+      "source": "SHOne 72e3192 + SHA PC d147e1a / Fialda public v2 2026-12-16",
       "legacyNormalizer": "normalize",
-      "runtimeNormalizer": "starter/src/normalize.mjs",
+      "runtimeNormalizer": "src/normalize.mjs",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -18509,6 +18775,7 @@
         "outputEnvelope": "envelopeSchema/results[]"
       },
       "tests": [
+        "V2-ROUTES",
         "REQ-stock.ma",
         "RAW-stock.ma",
         "LIVE-stock.ma"

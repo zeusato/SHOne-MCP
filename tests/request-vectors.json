@@ -855,6 +855,22 @@
     "sourceVariant": 88
   },
   {
+    "id": "VECTOR-095",
+    "operation": "market.foreignOverview",
+    "input": {
+      "symbol": "VN30F1M",
+      "period": "1W"
+    }
+  },
+  {
+    "id": "VECTOR-096",
+    "operation": "stock.proprietaryFlow",
+    "input": {
+      "symbol": "FPT",
+      "period": "YTD"
+    }
+  },
+  {
     "id": "VECTOR-090",
     "operation": "market.indexForeignOverview",
     "input": {

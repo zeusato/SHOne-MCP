@@ -4,10 +4,9 @@
     "/Derivative/GetTopInfluentialStocks",
     "/Event/GetAll",
     "/Event/GetDetail",
-    "/HistoricalAlert/GetAllBySymbolV2",
+    "/HistoricalAlert/GetAllBySymbol",
     "/Home/GetForeignerTradingChart",
     "/Home/GetForeignerTradingMarketOverview",
-    "/Home/GetForeignerTradingMarketOverviewV2",
     "/Home/GetVNIndexChart",
     "/Home/GetWorldDataChart",
     "/Macro/GetCPI",
@@ -21,7 +20,7 @@
     "/Market/GetAllICBInfos",
     "/Market/GetCashFlow",
     "/Market/GetTradingSpeed",
-    "/Market/GetTuDoanhByPeriodV2",
+    "/Market/GetTuDoanhByPeriod",
     "/Market/GetTyLeBienDong",
     "/News/GetNewsDetail",
     "/ReportSymbol/GetReportSymbolOverviews",
@@ -57,7 +56,7 @@
     "/StockInfo/GetSubCompanies",
     "/StockInfo/GetTradingChartData",
     "/TechnicalAnalysis/GetFinancialHighlights",
-    "/TechnicalAnalysis/GetPivotsV2"
+    "/TechnicalAnalysis/GetPivots"
   ],
   "POST": [
     "/Common/GetWMarkets",

@@ -15,11 +15,35 @@ export function sanitize(value,state={truncated:false},depth=0){
 export function normalize(operation,value,input,key){
   const financialSeries=['stock.financialStatements','stock.financialHighlights'].includes(operation);
   // Prioritize recent reports before either the row cap or the output byte window.
-  const ordered=financialSeries?(Array.isArray(value)?value:value.items).slice().sort((a,b)=>b.year-a.year||b.quarter-a.quarter):value;
+  const reports=financialSeries?(Array.isArray(value)?value:value.items):[];
+  const excluded=operation==='stock.financialHighlights'?reports.filter(r=>r.quarter===0):[];
+  const earnings=operation==='market.kqkdOverview';
+  const ordered=financialSeries?reports.filter(r=>r.quarter!==0).sort((a,b)=>b.year-a.year||b.quarter-a.quarter):earnings?null:value;
   const state={truncated:false};let data=sanitize(ordered,state);const warnings=[];const units={};const transformations=[];const fieldNotes={};
   let rawCount=count(value),totalCount=typeof value?.totalCount==='number'?value.totalCount:null;
   let period=null;
-  if(operation==='market.indexForeignOverview'){
+  if(earnings){
+    // Window item1 before the generic 1,000-element sanitizer can drop filings.
+    rawCount=value.item1.length;
+    data={item1:value.item1.map(row=>sanitize(row,state))};
+    transformations.push('Window item1 disclosures in source order. Ancillary item2 news excluded.');
+  }
+  if(operation==='market.topStocks' && input.preset==='symbolInterested' && Array.isArray(data) && typeof data[0]==='string'){
+    data=data.map(symbol=>({symbol}));
+    transformations.push('Symbol strings mapped to symbol only');
+    warnings.push('SYMBOLS_ONLY_NO_QUOTE_FIELDS');
+  }
+  if(operation==='market.foreignOverview' && key==='netChart'){
+    const latest=rows=>rows.reduce((a,b)=>!a||Date.parse(b.dateTime)>Date.parse(a.dateTime)?b:a,null);
+    const vol=latest(value.tradingVolumeChart),amount=latest(value.tradingValueChart);
+    if(!vol&&!amount)rawCount=0;
+    data={totalForeignerBuyVol:null,totalForeignerSellVol:null,totalForeignerBuyValue:null,totalForeignerSellValue:null,
+      totalVolume:null,totalValue:null,netVol:vol?.value??null,netValue:amount?.value??null};
+    period={requested:'1D',volumeAsOf:vol?.dateTime??null,valueAsOf:amount?.dateTime??null};
+    transformations.push('Latest signed chart points independently by dateTime. No summation or gross inference.');
+    warnings.push('ONE_DAY_NET_CHART_ONLY_GROSS_UNAVAILABLE');
+  }
+  if(operation==='market.indexForeignOverview'||(operation==='market.foreignOverview'&&key!=='netChart')){
     for(const k of ['Vol','Value']){
       const buy=data['totalForeignerBuy'+k],sell=data['totalForeignerSell'+k];
       data['net'+k]=buy==null||sell==null?null:buy-sell;
@@ -75,6 +99,11 @@ export function normalize(operation,value,input,key){
     else warnings.push('MIXED_ICB_LEVELS_DO_NOT_SUM_PARENT_AND_CHILD');
   }
   if(financialSeries){
+    if(excluded.length){
+      warnings.push('NON_REPORT_QUARTER_ZERO_EXCLUDED');
+      transformations.push('Excluded quarter=0 rows: '+excluded.length);
+      if(!data.length)rawCount=0;
+    }
     data=data.map(r=>({...r,reportKind:r.quarter===5?'annual':'quarterly'}));
     const periods=data.map(r=>({year:r.year,quarter:r.quarter,reportKind:r.reportKind}));
     period={requestedFrequency:input.time??null,sort:'year_desc_quarter_desc',latestAvailablePeriod:periods[0]??null,periods};
@@ -103,6 +132,8 @@ export function normalize(operation,value,input,key){
       }
     }
   }
+  if(operation==='stock.dividends')warnings.push('SEPARATE_EVENT_TYPES_13_15_MAY_OVERLAP_CHECK_ENTITLEMENT_BEFORE_SUMMING');
+  if(operation==='stock.events')warnings.push('EXRIGHT_DATE_MINUS_365_PLUS_31_DAYS_FIRST_PAGE');
   if(operation==='market.derivativeChart')warnings.push('FUTURE_AND_UNDERLYING_HAVE_SEPARATE_REQUEST_PERIODS_NO_IMPLIED_ALIGNMENT');
   if(operation==='market.kqkdOverview')warnings.push('DISCLOSURE_METADATA_IS_NOT_DIGITIZED_FINANCIAL_DATA');
   if(operation.startsWith('market.top')||operation==='market.foreignTop'||operation==='market.heatmap')warnings.push('UPSTREAM_SUBSET_NOT_FULL_UNIVERSE');
@@ -115,6 +146,6 @@ export function normalize(operation,value,input,key){
   const truncated=state.truncated || hasMore===true || (totalCount===null&&pageSize!==undefined&&rawCount>=pageSize);
   if(truncated)warnings.push('RESULT_TRUNCATED_OR_MORE_PAGES');
   return {data,units,transformations,fieldNotes,period,warnings,
-    coverage:{complete:false,truncated,returnedCount:count(data),upstreamCount:rawCount,totalCount,hasMore,nextPage},
+    coverage:{complete:false,truncated,returnedCount:earnings?data.item1.length:count(data),upstreamCount:rawCount,totalCount,hasMore,nextPage},
     status:rawCount===0?'empty':'ok'};
 }

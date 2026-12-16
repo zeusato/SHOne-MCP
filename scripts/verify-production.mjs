@@ -31,6 +31,26 @@ async function check(host, path = '/api/mcp') {
     const operations = (await call('list_capabilities')).data.operations;
     assert.equal(operations.length, OPERATION_COUNT);
     assert.equal(operations.length, health.operations);
+    if(host==='sh-one-mcp.vercel.app' && path==='/api/mcp'){
+      const profile=await call('get_company_profile',{symbol:'FPT'});
+      assert.equal(profile.results[0].data.symbol,'FPT');
+      const read=async(name,operation,input,outputOffset=0)=>{
+        const result=await call(name,{requests:[{operation,input,outputOffset}]});
+        assert.equal(result.status,'ok',operation);
+        return result.results[0];
+      };
+      const highlights=await read('get_financial_data','stock.financialHighlights',{symbol:'FPT'});
+      assert.ok(highlights.data.length&&highlights.data.every(r=>r.quarter>=1&&r.quarter<=5));
+      const interested=await read('get_top_stocks','market.topStocks',{preset:'symbolInterested',exchanges:['HSX','HNX','UPCOM']});
+      assert.ok(interested.data.length&&interested.data.every(x=>x.symbol));
+      const filings=await read('get_earnings_overview','market.kqkdOverview',{});
+      assert.ok(filings.data.item1.length>0);
+      if(filings.coverage.nextOutputOffset!==null){
+        const next=await read('get_earnings_overview','market.kqkdOverview',{},filings.coverage.nextOutputOffset);
+        assert.equal(next.coverage.outputOffset,filings.coverage.nextOutputOffset);
+        assert.ok(next.data.item1.length>0);
+      }
+    }
     const basket = await call('get_index_constituents', {
       requests: [{ operation: 'market.basket', input: { basket: 'VN30' } }]
     });

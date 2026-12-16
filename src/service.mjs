@@ -27,7 +27,7 @@ export async function executeOperations(calls,options={}){
   async function worker(){
     while(cursor<jobs.length){
       const slot=cursor++;const {operation,input,request,outputOffset}=jobs[slot];
-      const evidence={method:request.method,path:request.path,query:request.query,body:request.body??null,fetchedAt:null,sourceTimestamp:null,period:null,units:{},defaultUnit:'upstream_unverified',transformations:[],fieldNotes:{},sourceEvidence:new URL(request.url).origin+' / SHOne 72e3192, public REST; units not independently certified'};
+      const evidence={method:request.method,path:request.path,query:request.query,body:request.body??null,fetchedAt:null,sourceTimestamp:null,period:null,units:{},defaultUnit:'upstream_unverified',transformations:[],fieldNotes:{},sourceEvidence:new URL(request.url).origin+' / Fialda v2, public REST; units not independently certified'};
       try{
         signal.throwIfAborted();
         const r=await fetchFialda(request,{...options,signal});
@@ -53,12 +53,14 @@ export function toolResult(value){return {content:[{type:'text',text:JSON.string
 export function safeToolError(error){return {isError:true,content:[{type:'text',text:JSON.stringify(errorInfo(error))}]};}
 
 function fitSection(result,budget,offset){
-  const original=Array.isArray(result.data)?result.data:Array.isArray(result.data?.items)?result.data.items:null;
+  const earnings=result.operation==='market.kqkdOverview';
+  const original=earnings?result.data.item1:Array.isArray(result.data)?result.data:Array.isArray(result.data?.items)?result.data.items:null;
   if(offset && !original)throw new DataError('INVALID_ARGUMENT');
   if(original){
-    let rows=original.slice(offset);
+    if(earnings)result.coverage.totalCount=original.length;
+    let rows=original.slice(offset,earnings?offset+100:undefined);
     const set=()=>{
-      if(Array.isArray(result.data))result.data=rows;else result.data={...result.data,items:rows};result.coverage.returnedCount=rows.length;
+      if(earnings)result.data={item1:rows};else if(Array.isArray(result.data))result.data=rows;else result.data={...result.data,items:rows};result.coverage.returnedCount=rows.length;
       if(['stock.financialStatements','stock.financialHighlights'].includes(result.operation))result.evidence.period.periods=rows.map(r=>({year:r.year,quarter:r.quarter,reportKind:r.reportKind}));
     };set();
     while(Buffer.byteLength(JSON.stringify(result))>budget && rows.length>1){rows=rows.slice(0,Math.max(1,Math.floor(rows.length/2)));set();}
